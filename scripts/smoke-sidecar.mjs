@@ -4,7 +4,7 @@
 // synthesis. It uses the same managers as the app, so a pass on an operating system
 // is real evidence for that system's support tier.
 //
-// Usage: node scripts/smoke-sidecar.mjs <modelId> [--keep] [--json]
+// Usage: node scripts/smoke-sidecar.mjs <modelId> [--keep] [--json] [--report <file>]
 //   e.g. node scripts/smoke-sidecar.mjs supertonic-3
 // Needs network access and several GB of disk. Models that need a Hugging Face token
 // (gated) or a license acknowledgment cannot be smoke-tested here.
@@ -19,6 +19,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modelId = process.argv[2];
 const keep = process.argv.includes('--keep');
 const asJson = process.argv.includes('--json');
+// --report <file> writes the JSON report to a file as well, so CI keeps it even when the
+// console output is cut short.
+const reportIndex = process.argv.indexOf('--report');
+const reportFile = reportIndex > 0 ? process.argv[reportIndex + 1] : null;
 if (!modelId) {
   console.error('Usage: node scripts/smoke-sidecar.mjs <modelId> [--keep] [--json]');
   process.exit(2);
@@ -134,9 +138,19 @@ try {
   report.error = error instanceof Error ? error.message : String(error);
 } finally {
   await sidecars.stopAll().catch(() => {});
-  if (!keep && !process.env.VOXARIUM_SMOKE_DIR) fs.rmSync(data, { recursive: true, force: true });
+  if (!keep && !process.env.VOXARIUM_SMOKE_DIR) {
+    // On Windows a process that is still exiting can hold a DLL in the toolchain for a
+    // moment. Cleanup is best effort: it must never hide the verdict or the report.
+    try {
+      fs.rmSync(data, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+    } catch (error) {
+      report.cleanupError = error instanceof Error ? error.message : String(error);
+      if (!asJson) console.warn(`Could not remove ${data}: ${report.cleanupError}`);
+    }
+  }
 }
 
+if (reportFile) fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
 if (asJson) {
   console.log(JSON.stringify(report, null, 2));
 } else if (report.ok) {

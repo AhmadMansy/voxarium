@@ -93,7 +93,10 @@ each system today:
 Get the latest installer from [GitHub Releases](https://github.com/AhmadMansy/voxarium/releases)
 (Windows `.exe`, Linux `.AppImage` / `.deb`, macOS `.dmg`) and verify it against `SHA256SUMS.txt`.
 Builds may be unsigned: Windows SmartScreen or macOS Gatekeeper can ask you to confirm before the
-first launch.
+first launch. On macOS, use the `arm64` files on Apple silicon; if macOS says it cannot verify
+Voxarium, open **System Settings → Privacy & Security** and choose **Open Anyway** (once). A
+v0.1.0-rc1 build that macOS calls "damaged" was not signed at all: download a newer build, or run
+`xattr -dr com.apple.quarantine /Applications/Voxarium.app` to open it anyway.
 
 ### Build from source
 

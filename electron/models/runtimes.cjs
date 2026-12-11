@@ -146,24 +146,70 @@ function getPack(id) {
  * transformers modules are ~125 characters on their own). Built environments
  * stay next to the other runtimes when that folder is short and move to a short
  * folder at the drive root otherwise.
+ *
+ * The short folder is shared by every Voxarium data folder on the drive (other
+ * Windows users, portable or development profiles, test runs), and an environment
+ * only works with the interpreter of the data folder that built it. So each data
+ * folder gets its own subfolder, named by a hash of its runtimes path.
  */
 const MAX_ENV_BASE = 60;
+function sharedEnvRoot(runtimesDir) {
+  return path.join(path.parse(path.resolve(runtimesDir)).root, 'VoxariumCache', 'envs');
+}
+function dataFolderKey(runtimesDir) {
+  const resolved = path.resolve(runtimesDir);
+  const normalized = process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+  return crypto.createHash('sha256').update(normalized).digest('hex').slice(0, 8);
+}
 function envBase(runtimesDir) {
   if (process.env.VOXARIUM_ENV_ROOT) return process.env.VOXARIUM_ENV_ROOT;
   if (process.platform !== 'win32' || path.resolve(runtimesDir).length <= MAX_ENV_BASE) return runtimesDir;
-  return path.join(path.parse(path.resolve(runtimesDir)).root, 'VoxariumCache', 'envs');
+  return path.join(sharedEnvRoot(runtimesDir), dataFolderKey(runtimesDir));
+}
+
+/** The interpreter folder a venv was created from (`home` in pyvenv.cfg), or null. */
+function venvHome(root) {
+  try {
+    const text = fs.readFileSync(path.join(root, 'venv', 'pyvenv.cfg'), 'utf8');
+    const match = text.match(/^\s*home\s*=\s*(.+?)\s*$/m);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+/** True when `child` is `parent` or inside it (case-insensitive on Windows). */
+function isInside(parent, child) {
+  const relative = path.relative(path.resolve(parent), path.resolve(child));
+  return !relative.startsWith('..') && !path.isAbsolute(relative);
 }
 
 function runtimeDir(dirs, id) {
   const standard = path.join(dirs.runtimes, id);
   if (!getPack(id)?.build) return standard;
   const preferred = path.join(envBase(dirs.runtimes), id);
+  if (preferred === standard || fs.existsSync(path.join(preferred, MARKER))) return preferred;
   // An environment that is already installed stays where it was built (for
   // example before the short-path rule applied); new builds use `preferred`.
-  if (preferred !== standard && !fs.existsSync(path.join(preferred, MARKER)) && fs.existsSync(path.join(standard, MARKER))) {
-    return standard;
+  if (fs.existsSync(path.join(standard, MARKER))) return standard;
+  // Builds made before data folders had their own subfolder: keep using one only
+  // when it was built from this data folder's interpreter.
+  if (!process.env.VOXARIUM_ENV_ROOT) {
+    const legacy = path.join(sharedEnvRoot(dirs.runtimes), id);
+    const home = fs.existsSync(path.join(legacy, MARKER)) ? venvHome(legacy) : null;
+    if (home && isInside(dirs.runtimes, home)) return legacy;
   }
   return preferred;
+}
+
+/**
+ * A built environment is only usable while the interpreter it was created from is
+ * still there; otherwise the venv launcher fails with "No Python at ...".
+ */
+function envInterpreterMissing(root, pack) {
+  if (!pack.build) return false;
+  const home = venvHome(root);
+  return Boolean(home) && !fs.existsSync(home);
 }
 
 function stagingDir(dirs, id) {
@@ -303,7 +349,8 @@ function createRuntimeManager({
     const root = runtimeDir(dirs, pack.id);
     const marker = readMarker(pack.id);
     const hasEntry = entryReady(root, pack);
-    const installed = Boolean(marker && marker.id === pack.id && hasEntry);
+    const brokenEnv = Boolean(marker && hasEntry && envInterpreterMissing(root, pack));
+    const installed = Boolean(marker && marker.id === pack.id && hasEntry && !brokenEnv);
     const record = readState().installs[pack.id] || {};
     return {
       id: pack.id,
@@ -335,7 +382,12 @@ function createRuntimeManager({
       installedAt: installed ? record.installedAt || marker?.installedAt || null : null,
       verifiedAt: installed ? record.verifiedAt || marker?.verifiedAt || null : null,
       source: installed ? record.source || marker?.source || null : null,
-      error: activeDownload?.packId === pack.id ? undefined : record.error || (marker && !hasEntry ? 'The installed pack is missing its entry point.' : undefined),
+      error:
+        activeDownload?.packId === pack.id
+          ? undefined
+          : record.error ||
+            (marker && !hasEntry ? 'The installed pack is missing its entry point.' : undefined) ||
+            (brokenEnv ? 'The Python interpreter this environment was built with is gone. Install the runtime again.' : undefined),
     };
   }
 
@@ -913,6 +965,7 @@ module.exports = {
   getPack,
   loadCatalog,
   runtimeDir,
+  envBase,
   stagingDir,
   sha256File,
   sizeOf,

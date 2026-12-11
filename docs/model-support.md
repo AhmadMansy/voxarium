@@ -90,7 +90,15 @@ source packages, so no compiler is needed.
   the `pyopenjtalk-plus` wheel instead.
 - **Python 3.11.** IndexTTS2 declares `<3.12`; uv provisions a managed 3.11.
 - **Long paths.** setuptools fails past 260 characters. When the default uv cache
-  path is long, the builder uses `<drive>\VoxariumCache\uv` instead.
+  path is long, the builder uses `<drive>\VoxariumCache\uv` instead. Model
+  environments under a long data folder are built in
+  `<drive>\VoxariumCache\envs\<hash>\<pack>`, where `<hash>` identifies the data
+  folder: an environment only works with the interpreter of the data folder that built
+  it, so two profiles on one drive never share one. An environment whose interpreter
+  has gone (its `pyvenv.cfg` `home` is missing) is reported as not installed, with a
+  reason, and the next install rebuilds it.
+- **Stopping a sidecar** kills the whole process tree (`taskkill /T`): a venv's
+  `python.exe` is a launcher that runs the real interpreter as a child process.
 - **Process lifetime.** Servers watch `VOXARIUM_PARENT_PID` and exit with the app.
   (A blocking read on a stdin pipe deadlocks DLL loading on Windows.)
 

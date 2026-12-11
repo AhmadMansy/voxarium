@@ -8,7 +8,18 @@ const fs = require('node:fs');
 const fsp = fs.promises;
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { spawn } = require('node:child_process');
+const { spawn, spawnSync } = require('node:child_process');
+
+// On Windows a venv's python.exe is a launcher that starts the real interpreter as a
+// child process. Killing only the launcher can leave the interpreter running (holding
+// the port, GPU memory and DLLs in the toolchain), so stop the whole tree there.
+function killTree(child) {
+  if (process.platform === 'win32' && child.pid && child.exitCode === null) {
+    const result = spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore', timeout: 5000 });
+    if (result.status === 0) return;
+  }
+  child.kill();
+}
 const { getModel, modelDir } = require('./registry.cjs');
 
 const LOG_LIMIT = 600;
@@ -321,7 +332,7 @@ function createSidecarSupervisor({ dirs, send, runtimes, getSettings = () => ({}
     if (!record) return true;
     if (!keepError) record.state = 'stopped';
     try {
-      record.child.kill();
+      killTree(record.child);
       await new Promise((resolve) => {
         const timer = setTimeout(resolve, 2500);
         record.child.once('exit', () => {

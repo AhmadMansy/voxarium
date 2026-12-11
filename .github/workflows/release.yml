@@ -37,7 +37,14 @@ jobs:
           for name in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
             if [ -z "${!name}" ]; then unset "$name"; fi
           done
-          npm run ${{ matrix.script }}
+          extra=()
+          if [ "${{ matrix.name }}" = "macos" ] && [ -z "${CSC_LINK:-}" ]; then
+            # No Developer ID: sign ad hoc. An unsigned bundle (Electron's signature is
+            # broken by packaging) is reported as "damaged" on Apple silicon and cannot be
+            # opened at all; an ad-hoc signed one can be opened from Privacy & Security.
+            extra=(-- -c.mac.identity=-)
+          fi
+          npm run ${{ matrix.script }} "${extra[@]}"
         env:
           # Signing is optional. Without these secrets the installers are built unsigned.
           # macOS: CSC_LINK (base64 .p12), CSC_KEY_PASSWORD, plus APPLE_* for notarization.
@@ -103,7 +110,9 @@ jobs:
 
           - **Windows:** run the `.exe` installer.
           - **Linux:** make the `.AppImage` executable and run it, or install the `.deb`.
-          - **macOS:** open the `.dmg` and drag Voxarium to Applications.
+          - **macOS:** open the `.dmg` and drag Voxarium to Applications. If the build is not
+            notarized, macOS refuses the first launch: open **System Settings → Privacy & Security**
+            and choose **Open Anyway** next to Voxarium (once). Use the `arm64` files on Apple silicon.
 
           Builds may be unsigned. Verify downloads with `SHA256SUMS.txt`.
           See the README for platform support per model.
