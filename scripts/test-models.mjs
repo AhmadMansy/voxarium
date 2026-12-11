@@ -139,7 +139,9 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
   });
 
   await test('manifest registry lists every model once and has a valid default', () => {
-    assert.equal(MODELS.length, 17);
+    // Counts come from the manifest, so adding a model never means editing a literal here.
+    assert.ok(MODELS.length > 0);
+    assert.equal(MODELS.length, registry.manifests.models.length);
     assert.equal(new Set(MODELS.map((model) => model.id)).size, MODELS.length);
     assert.equal(getModel(DEFAULT_MODEL_ID).id, 'phonon-31m-en');
     assert.equal(getModel('does-not-exist').id, 'phonon-31m-en');
@@ -221,6 +223,75 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
     assert.match(licenseSummary(model), /Non-commercial/i);
   });
 
+  await test('conditional licenses get a badge, list each condition and need a fresh acknowledgment', () => {
+    const base = getModel('kokoro-82m');
+    const conditional = {
+      ...base,
+      id: 'test-conditional',
+      license: {
+        ...base.license,
+        id: 'Test-Community-1.0',
+        name: 'Test Community License',
+        commercial: true,
+        restricted: false,
+        conditions: { revenueCapUsd: 500000, noHostedService: true, attribution: 'Built with Test Audio' },
+      },
+    };
+    assert.equal(license.isConditional(conditional.license), true);
+    assert.equal(license.isConditional(base.license), false);
+    const badge = licenseBadge(conditional.license);
+    assert.equal(badge.tone, 'warn');
+    assert.match(badge.label, /conditional/);
+    const conditions = license.licenseConditions(conditional.license);
+    assert.equal(conditions.length, 3);
+    assert.match(conditions[0], /USD 500,000/);
+    assert.match(conditions.join(' '), /hosted service/);
+    assert.match(licenseSummary(conditional), /with conditions/);
+    assert.equal(license.licenseAttribution(conditional.license), 'Built with Test Audio');
+    assert.equal(license.licenseAttribution(base.license), null);
+
+    // A commercial license with conditions still needs an acknowledgment, keyed to its terms.
+    assert.equal(requiresLicenseAck(conditional), true);
+    const key = license.licenseAckKey(conditional.license);
+    assert.notEqual(key, conditional.license.id);
+    const ack = { [conditional.id]: { id: conditional.id, acknowledgedAt: 1, licenseId: key } };
+    assert.equal(licenseAcknowledged(conditional, ack), true);
+    const stale = { [conditional.id]: { id: conditional.id, acknowledgedAt: 1, licenseId: conditional.license.id } };
+    assert.equal(licenseAcknowledged(conditional, stale), false, 'an ack made before the conditions existed is stale');
+    const changed = { ...conditional, license: { ...conditional.license, conditions: { ...conditional.license.conditions, revenueCapUsd: 1000000 } } };
+    assert.equal(licenseAcknowledged(changed, ack), false, 'changed conditions ask again');
+    // Key order and unset values do not change the key.
+    const reordered = { ...conditional.license, conditions: { attribution: 'Built with Test Audio', outputsRestricted: false, noHostedService: true, revenueCapUsd: 500000 } };
+    assert.equal(license.licenseAckKey(reordered), key);
+    // Unconditional licenses keep their plain id, so existing acknowledgments stay valid.
+    assert.equal(license.licenseAckKey(base.license), base.license.id);
+    // The main process computes the same key and the same gate.
+    const mainRegistry = require('../electron/models/registry.cjs');
+    assert.equal(mainRegistry.licenseAckKey(conditional.license), key);
+    assert.equal(mainRegistry.requiresLicenseAck(conditional), true);
+    assert.equal(mainRegistry.requiresLicenseAck(base), requiresLicenseAck(base));
+  });
+
+  await test('GPU-only models are refused below their VRAM floor instead of falling back to the CPU', () => {
+    const chatterbox = getModel('chatterbox');
+    const heavy = { ...chatterbox, hardware: { ...chatterbox.hardware, minVramGb: 20, recVramGb: 24, gpuRequired: true } };
+    const small = assessFit(heavy, hardware());
+    assert.equal(small.level, 'too-heavy');
+    assert.ok(small.reasons.some((reason) => reason.kind === 'block' && /20 GB of VRAM and cannot run on the CPU/.test(reason.text) && /12 GB/.test(reason.text)));
+    const none = assessFit(heavy, hardware({ gpus: [] }));
+    assert.equal(none.level, 'too-heavy');
+    assert.notEqual(assessFit(heavy, hardware({ gpus: [{ vendor: 'Test', device: 'Big GPU', vramGb: 24, active: true }] })).level, 'too-heavy');
+    // Without gpuRequired the same shortfall is still only a CPU fallback.
+    assert.equal(assessFit({ ...heavy, hardware: { ...heavy.hardware, gpuRequired: false } }, hardware()).level, 'cpu');
+  });
+
+  await test('only models with the edit capability offer "Edit this take"', () => {
+    for (const model of MODELS) {
+      assert.equal(Boolean(model.capabilities.edit), false, `${model.id} does not declare edit yet`);
+    }
+    assert.equal(compat.capabilityLabel('edit'), 'Edit takes');
+  });
+
   await test('install gate blocks unavailable runtimes and unacknowledged licenses', () => {
     const phonon = getModel('phonon-31m-en');
     const ack = { [phonon.id]: { id: phonon.id, acknowledgedAt: 1, licenseId: phonon.license.id } };
@@ -241,7 +312,8 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
 
   await test('runtime catalog pins uv and Python, and every sidecar pack is a pinned recipe', () => {
     const packs = runtimeCatalog.packs;
-    assert.equal(packs.length, 17);
+    // uv and the interpreter, plus one pack per sidecar model.
+    assert.equal(packs.length, 2 + MODELS.filter((model) => model.runtime === 'sidecar').length);
     assert.equal(new Set(packs.map((pack) => pack.id)).size, packs.length);
 
     const uv = packs.find((pack) => pack.kind === 'tool');
@@ -267,7 +339,7 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
     }
 
     const sidecars = packs.filter((pack) => pack.kind === 'sidecar');
-    assert.equal(sidecars.length, 15);
+    assert.equal(sidecars.length, packs.length - 2);
     for (const pack of sidecars) {
       assert.equal(pack.available, true, pack.id);
       assert.equal(pack.importable, true, pack.id);
@@ -295,7 +367,7 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
   await test('every sidecar model points at a catalog pack whose adapter ships with the app', () => {
     const packs = runtimeCatalog.packs;
     const sidecars = MODELS.filter((model) => model.runtime === 'sidecar');
-    assert.equal(sidecars.length, 15);
+    assert.equal(sidecars.length, packs.filter((pack) => pack.kind === 'sidecar').length, 'one runtime pack per sidecar model');
     for (const model of sidecars) {
       assert.match(model.runtimePack.packId || '', /-sidecar$/, model.id);
       const pack = packs.find((entry) => entry.id === model.runtimePack.packId);

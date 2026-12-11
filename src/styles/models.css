@@ -870,3 +870,11 @@
 .model-strip.card .model-strip__cap + .model-strip__cap::before {
   content: none;
 }
+
+.model-card__conditions {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}

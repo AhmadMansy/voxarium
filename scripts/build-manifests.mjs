@@ -53,6 +53,7 @@ const caps = (overrides = {}) => ({
   seed: false,
   watermark: false,
   arabic: false,
+  edit: false,
   ...overrides,
 });
 

@@ -37,10 +37,11 @@ import {
   type SynthesizeResult,
 } from './lib/engine';
 import { buildBaseName, titleFromText } from './lib/utils';
+import { editWithSidecar } from './lib/sidecar';
 import { MODELS, getModel, installState } from './models/registry';
 import { currentPreferences, rememberPreferences, switchModelSettings } from './models/preferences';
 import { capabilityReason, supportsLanguage, voiceCompatibleWithModel } from './models/compat';
-import { licenseAcknowledged } from './models/license';
+import { licenseAcknowledged, licenseAttribution } from './models/license';
 import { resolveExpression } from './models/expression';
 import { runtimeReadiness, type RuntimeReadiness } from './models/runtime';
 import type {
@@ -160,6 +161,8 @@ interface StudioContextValue {
       instruction?: string;
       intensity?: number;
     }) => Promise<SynthesizeResult>;
+    /** Reworks a take on a model with the "edit" capability. */
+    edit: (options: { pcm: Float32Array; instruction: string; text?: string; signal?: AbortSignal }) => Promise<SynthesizeResult>;
     preview: (voiceId: string, sample?: string) => Promise<SynthesizeResult>;
   };
   downloads: Record<string, DownloadProgress>;
@@ -267,6 +270,7 @@ function normalizeHistory(entries: HistoryEntry[]): HistoryEntry[] {
         rewrites: meta.rewrites || 'default',
         language: meta.language || 'en',
         arabicVariety: meta.arabicVariety,
+        ...(meta.attribution ? { attribution: meta.attribution } : {}),
         conditions: meta.conditions || { num_speakers: '1', duration_delta: 0 },
       },
     };
@@ -816,6 +820,31 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     [ensureVoice],
   );
 
+  const editTake = useCallback(
+    async (options: { pcm: Float32Array; instruction: string; text?: string; signal?: AbortSignal }) => {
+      const engine = engineRef.current;
+      const manifest = activeModelRef.current;
+      if (!engine) throw new Error('The model is not ready yet.');
+      if (!manifest.capabilities.edit || !engine.sidecar) throw new Error(`${manifest.shortName} cannot edit takes.`);
+      setActiveRequests((count) => count + 1);
+      try {
+        const result = await editWithSidecar({
+          baseUrl: engine.sidecar.baseUrl,
+          token: engine.sidecar.token,
+          pcm: options.pcm,
+          instruction: options.instruction,
+          text: options.text,
+          language: settingsRef.current?.language,
+          signal: options.signal,
+        });
+        return { pcm: result.pcm, stats: result.stats };
+      } finally {
+        setActiveRequests((count) => Math.max(0, count - 1));
+      }
+    },
+    [],
+  );
+
   const preview = useCallback(
     async (voiceId: string, sample?: string) => {
       return synthesize({
@@ -1353,6 +1382,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
             modelName: manifest.name,
             runtime: manifest.runtime,
             license: manifest.license.id,
+            ...(licenseAttribution(manifest.license) ? { attribution: licenseAttribution(manifest.license)! } : {}),
             rating: manifest.rating,
             capabilities: { ...manifest.capabilities },
             quality: preferences.quality,
@@ -1630,6 +1660,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
       voiceId: voice.id,
       license: model.license.id,
       commercial: model.license.commercial,
+      attribution: licenseAttribution(model.license),
       historyId,
       filePath,
       played,
@@ -1804,6 +1835,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
         reload,
         ensureVoice,
         synthesize,
+        edit: editTake,
         preview,
       },
       downloads,
@@ -1866,6 +1898,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
       storage,
       studioText,
       synthesize,
+      editTake,
       toast,
       toasts,
       updateSettings,

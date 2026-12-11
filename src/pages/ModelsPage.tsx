@@ -8,6 +8,7 @@ import {
   licenseAcknowledged,
   licenseBadge,
   licenseSummary,
+  licenseConditions,
   requiresLicenseAck,
 } from '../models/license';
 import {
@@ -607,7 +608,14 @@ function ModelCard({ model }: { model: ModelManifest }) {
           </div>
           <div>
             <strong>License &amp; files</strong>
-            <p>{licenseSummary(model)}</p>
+            <p>{licenseSummary(model, { conditions: false })}</p>
+            {licenseConditions(model.license).length > 0 && (
+              <ul className="model-card__conditions">
+                {licenseConditions(model.license).map((condition) => (
+                  <li key={condition}>{condition}</li>
+                ))}
+              </ul>
+            )}
             <p className="model-card__small">
               {model.repo} · {model.revision ? model.revision.slice(0, 12) : 'no pinned revision'}
             </p>

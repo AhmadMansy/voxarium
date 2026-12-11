@@ -50,7 +50,9 @@ const hasUsableVram = (hardware: HardwareProfile, required: number) => {
  * aid: it combines the manifest's memory/disk floor with the measured machine.
  */
 export function assessFit(
-  model: { hardware: { backend: string; minRamGb: number; recRamGb: number; minVramGb: number; recVramGb: number; diskGb: number } },
+  model: {
+    hardware: { backend: string; minRamGb: number; recRamGb: number; minVramGb: number; recVramGb: number; diskGb: number; gpuRequired?: boolean };
+  },
   hardware: HardwareProfile,
 ): FitAssessment {
   const reasons: FitReason[] = [];
@@ -76,7 +78,17 @@ export function assessFit(
   }
 
   if (isSidecar) {
-    if (requirements.minVramGb > 0 && !hasUsableVram(hardware, requirements.minVramGb)) {
+    if (requirements.gpuRequired && requirements.minVramGb > 0 && !hasUsableVram(hardware, requirements.minVramGb)) {
+      // This runtime cannot offload to the CPU, so a smaller GPU is a refusal, not a slow run.
+      level = 'too-heavy';
+      const best = Math.max(0, ...hardware.gpus.map((gpu) => gpu.vramGb ?? 0));
+      reasons.push({
+        kind: 'block',
+        text: `Needs a GPU with at least ${requirements.minVramGb} GB of VRAM and cannot run on the CPU. ${
+          best > 0 ? `The largest GPU here has ${round(best)} GB.` : 'No GPU with known VRAM was detected.'
+        }`,
+      });
+    } else if (requirements.minVramGb > 0 && !hasUsableVram(hardware, requirements.minVramGb)) {
       level = level === 'too-heavy' ? level : 'cpu';
       reasons.push({
         kind: 'warn',

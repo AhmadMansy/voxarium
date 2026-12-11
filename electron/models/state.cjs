@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const fsp = fs.promises;
 const path = require('node:path');
-const { loadManifests, getModel } = require('./registry.cjs');
+const { loadManifests, getModel, licenseAckKey } = require('./registry.cjs');
 
 const STATE_VERSION = 1;
 
@@ -44,14 +44,14 @@ function createModelState({ dataDir, dirs, readJson, writeJsonAtomic }) {
       const state = read();
       const ack = state.licenses[modelId];
       const model = getModel(modelId);
-      return Boolean(ack && ack.licenseId === model.license.id);
+      return Boolean(ack && ack.licenseId === licenseAckKey(model.license));
     },
     async acknowledge(modelId) {
       const state = read();
       const model = getModel(modelId);
       state.licenses[modelId] = {
         id: modelId,
-        licenseId: model.license.id,
+        licenseId: licenseAckKey(model.license),
         acknowledgedAt: Date.now(),
       };
       return write({ licenses: state.licenses });

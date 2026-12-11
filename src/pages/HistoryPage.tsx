@@ -15,6 +15,7 @@ import { usePlaybackTime, usePlayer } from '../player';
 import { useStudio } from '../state';
 import { capabilityLabel } from '../models/compat';
 import { getModel } from '../models/registry';
+import { licenseAttribution } from '../models/license';
 import type { HistoryEntry } from '../types';
 import { Icon } from '../components/Icons';
 import { PageHeader } from '../components/PageHeader';
@@ -55,6 +56,8 @@ export function HistoryPage() {
   }, [history, query, favoritesOnly]);
 
   const selected = entries.find((entry) => entry.id === selectedId) || null;
+  // The credit recorded with the take; older takes fall back to the model's current terms.
+  const credit = selected ? selected.meta?.attribution || licenseAttribution(getModel(selected.meta?.modelId).license) : null;
   const favoriteCount = history.filter((entry) => entry.favorite).length;
   const totalDuration = history.reduce((total, entry) => total + entry.duration, 0);
   const totalBytes = history.reduce((total, entry) => total + entry.bytes, 0);
@@ -137,13 +140,13 @@ export function HistoryPage() {
           format: 'wav',
           defaultName,
         });
-        if (result.ok) toast('WAV exported.', 'success', result.filePath);
+        if (result.ok) toast('WAV exported.', 'success', credit ? `${result.filePath} · Credit required: ${credit}` : result.filePath);
       } else {
         const bytes = await window.studio.audio.read(selected.filePath);
         const buffer = await decodeAudioFile(bytes);
         const mp3 = encodeMp3(buffer.getChannelData(0), buffer.sampleRate);
         const result = await window.studio.audio.export({ bytes: mp3, format: 'mp3', defaultName });
-        if (result.ok) toast('MP3 exported.', 'success', result.filePath);
+        if (result.ok) toast('MP3 exported.', 'success', credit ? `${result.filePath} · Credit required: ${credit}` : result.filePath);
       }
     } catch (error) {
       toast('The recording could not be exported.', 'error', errorText(error));
@@ -400,6 +403,27 @@ export function HistoryPage() {
                   <Icon name="copy" size={14} /> Copy script
                 </button>
               </div>
+
+              {credit && (
+                <div className="banner banner--info history-credit">
+                  <span className="banner__icon">
+                    <Icon name="info" size={16} />
+                  </span>
+                  <div className="banner__body">
+                    <strong>This model's license asks for a credit when you publish this audio</strong>
+                    <span className="mono">{credit}</span>
+                  </div>
+                  <button
+                    className="btn btn--subtle btn--sm"
+                    onClick={() => {
+                      void window.studio.ui.copy(credit);
+                      toast('Credit copied.', 'success');
+                    }}
+                  >
+                    <Icon name="copy" size={14} /> Copy credit
+                  </button>
+                </div>
+              )}
 
               <div className="history-detail__grid">
                 <div className="detail-block">

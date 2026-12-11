@@ -197,6 +197,9 @@ function createSidecarSupervisor({ dirs, send, runtimes, getSettings = () => ({}
     const dir = modelDir(dirs, model.id);
     const prepared = isPrepared(model.id);
     const device = options.device || (settings.modelSettings?.[model.id]?.device === 'cpu' || (model.id === settings.activeModelId && settings.device === 'cpu') ? 'cpu' : 'auto');
+    if (model.hardware?.gpuRequired && device === 'cpu') {
+      return { ok: false, error: `${model.shortName} needs a GPU with at least ${model.hardware.minVramGb} GB of VRAM and cannot run on the CPU. Switch the device to Auto.` };
+    }
     const token = crypto.randomBytes(32).toString('hex');
     const args = ['-u', entry, '--host', '127.0.0.1', '--port', '0', '--model-dir', dir, '--device', device];
     if (dirs.voices) args.push('--references-dir', path.join(dirs.voices, 'references'));
