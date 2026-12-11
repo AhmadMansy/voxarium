@@ -498,6 +498,46 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
     }
   });
 
+  await test('short environment folders are per data folder, and an orphaned environment is not installed', () => {
+    if (process.platform === 'win32') {
+      const a = runtimesLib.envBase('C:\\Users\\someone\\AppData\\Roaming\\Voxarium\\a-rather-long-folder-name\\runtimes');
+      const b = runtimesLib.envBase('C:\\Users\\other\\AppData\\Roaming\\Voxarium\\a-rather-long-folder-name\\runtimes');
+      assert.notEqual(a, b, 'two data folders never share an environment');
+      assert.match(a, /^C:\\VoxariumCache\\envs\\[0-9a-f]{8}$/);
+    } else {
+      assert.equal(runtimesLib.envBase('/home/someone/.config/Voxarium/runtimes'), '/home/someone/.config/Voxarium/runtimes');
+    }
+
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'voxarium-env-'));
+    const previous = process.env.VOXARIUM_ENV_ROOT;
+    process.env.VOXARIUM_ENV_ROOT = path.join(dir, 'envs');
+    try {
+      const runtimes = path.join(dir, 'runtimes');
+      const pack = runtimesLib.getPack('kokoro-82m-sidecar');
+      const root = runtimesLib.runtimeDir({ runtimes }, pack.id);
+      const entry = platformLib.resolveEntry(pack.entry, platformLib.platformKey());
+      for (const name of Object.values(entry)) {
+        fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+        fs.writeFileSync(path.join(root, name), 'stub');
+      }
+      fs.writeFileSync(path.join(root, '.voxarium-runtime.json'), JSON.stringify({ id: pack.id, version: pack.version }));
+      const home = path.join(dir, 'python');
+      fs.mkdirSync(home);
+      fs.writeFileSync(path.join(root, 'venv', 'pyvenv.cfg'), `home = ${home}\nversion_info = 3.12.16\n`);
+
+      const manager = runtimesLib.createRuntimeManager({ dirs: { runtimes, data: dir }, appVersion: 'test', broadcast: () => {}, log: () => {} });
+      assert.equal(manager.status(pack.id).installed, true);
+      fs.rmSync(home, { recursive: true, force: true });
+      const broken = manager.status(pack.id);
+      assert.equal(broken.installed, false, 'an environment whose interpreter is gone must be rebuilt');
+      assert.match(broken.error, /interpreter/);
+    } finally {
+      if (previous === undefined) delete process.env.VOXARIUM_ENV_ROOT;
+      else process.env.VOXARIUM_ENV_ROOT = previous;
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   await test('platform helpers resolve entries, venv paths and tiers', () => {
     assert.equal(platformLib.platformKey('linux', 'x64'), 'linux-x64');
     const entry = { python: { win32: 'a.exe', default: 'bin/a' }, server: 'start.py' };

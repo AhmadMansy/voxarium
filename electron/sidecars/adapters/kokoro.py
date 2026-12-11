@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Kokoro-82M through the official ``kokoro`` package, loaded from verified local files."""
+import atexit
 import os
+import shutil
+import sys
+import tempfile
 
 LANG_CODE = {"en": "a", "en-US": "a", "en-GB": "b", "ja": "j", "zh": "z", "es": "e", "fr": "f", "hi": "h", "it": "i", "pt": "p"}
 LANG_NAMES = {"a": "en", "b": "en-GB", "j": "ja", "z": "zh", "e": "es", "f": "fr", "h": "hi", "i": "it", "p": "pt"}
@@ -12,6 +16,41 @@ def check():
     import misaki.en  # noqa: F401
 
 
+def use_short_espeak_data_path():
+    """Give eSpeak NG a short path to the data bundled in the espeakng-loader wheel.
+
+    eSpeak NG keeps its data path in a fixed 160-byte buffer on macOS and Linux. Under
+    a venv in Application Support or a temporary folder, the path to espeak-ng-data is
+    longer than that, so eSpeak silently falls back to the path compiled into the
+    wheel's library (the wheel builder's own folder) and exits the process with
+    "Error processing file .../phontab". A symlink in a short private folder keeps
+    the path well under the limit. phonemizer resolves symlinks in the path it is
+    given, so the path goes through ESPEAK_DATA_PATH, which eSpeak reads as is.
+    """
+    if sys.platform == "win32":
+        return  # 230-byte buffer there, and environments live under a short root
+    try:
+        import espeakng_loader
+        from misaki import espeak  # noqa: F401  (sets the long path on import)
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+
+        data = espeakng_loader.get_data_path()
+    except Exception:
+        return
+    base = "/tmp" if os.path.isdir("/tmp") else None
+    folder = tempfile.mkdtemp(prefix="vx-espeak-", dir=base)
+    link = os.path.join(folder, "data")
+    try:
+        os.symlink(data, link, target_is_directory=True)
+    except OSError:
+        shutil.rmtree(folder, ignore_errors=True)
+        return
+    atexit.register(shutil.rmtree, folder, True)
+    os.environ["ESPEAK_DATA_PATH"] = link
+    os.environ.pop("PHONEMIZER_ESPEAK_DATA_PATH", None)
+    EspeakWrapper.set_data_path(None)
+
+
 class Kokoro:
     default_voice = "af_heart"
 
@@ -19,6 +58,7 @@ class Kokoro:
         import torch
         from kokoro import KModel
 
+        use_short_espeak_data_path()
         self.ctx = ctx
         self.device_label = ctx.device
         ctx.set_stage("Loading Kokoro weights")

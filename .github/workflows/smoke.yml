@@ -8,6 +8,16 @@ on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
+    inputs:
+      os:
+        description: "Runner image, or all"
+        type: choice
+        options: [all, ubuntu-latest, windows-latest, macos-latest]
+        default: all
+      model:
+        description: "Model id, or all"
+        type: string
+        default: all
 
 permissions:
   contents: read
@@ -20,8 +30,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        model: [supertonic-3, kokoro-82m]
+        # A manual run can narrow the matrix to one system and/or one model.
+        os: ${{ fromJSON((github.event.inputs.os || 'all') == 'all' && '["ubuntu-latest","windows-latest","macos-latest"]' || format('["{0}"]', github.event.inputs.os)) }}
+        model: ${{ fromJSON((github.event.inputs.model || 'all') == 'all' && '["supertonic-3","kokoro-82m"]' || format('["{0}"]', github.event.inputs.model)) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,13 +43,14 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          node scripts/smoke-sidecar.mjs ${{ matrix.model }} --json | tee smoke-report.json
-        # The exit code is the verdict; the JSON is kept as an artifact either way.
+          node scripts/smoke-sidecar.mjs ${{ matrix.model }} --report smoke-report.json
+        # The exit code is the verdict; the JSON report is written to a file and kept as an
+        # artifact either way, and the readable log stays in the step output.
       - name: Summary
         if: always()
         shell: bash
         run: |
-          if [ -f smoke-report.json ]; then
+          if [ -s smoke-report.json ]; then
             node -e "
               const r = JSON.parse(require('fs').readFileSync('smoke-report.json','utf8'));
               const lines = ['### ' + r.model + ' on ' + r.platform + ' (tier ' + r.tier + '): ' + (r.ok ? 'PASS' : 'FAIL'), ''];
