@@ -685,3 +685,28 @@
 .expression-panel__attributes .select {
   width: 100%;
 }
+
+.render__edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.render__edit label {
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.render__edit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.render__edit-row .input {
+  flex: 1;
+  min-width: 0;
+}

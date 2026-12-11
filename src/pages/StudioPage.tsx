@@ -48,6 +48,8 @@ interface RenderResult {
   elapsedMs: number;
   createdAt: number;
   saved: HistoryEntry | null;
+  /** The instruction this take was edited with, when it came from "Edit this take". */
+  editedWith?: string;
 }
 
 const SAMPLES = [
@@ -125,6 +127,8 @@ export function StudioPage({ onOpenSetup }: StudioPageProps) {
   const [previewing, setPreviewing] = useState(false);
   const [exporting, setExporting] = useState<'wav' | 'mp3' | null>(null);
   const [saving, setSaving] = useState(false);
+  const [editInstruction, setEditInstruction] = useState('');
+  const [editingTake, setEditingTake] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
   const editorRef = useRef<HTMLTextAreaElement | null>(null);
@@ -371,6 +375,57 @@ export function StudioPage({ onOpenSetup }: StudioPageProps) {
       toast('The voice preview could not be generated.', 'error', errorText(error));
     } finally {
       setPreviewing(false);
+    }
+  };
+
+  // Models with the "edit" capability rework the latest take from an instruction; the
+  // result becomes a new take (the original stays in history if it was saved).
+  const editCurrent = async () => {
+    if (!result || !settings || editingTake) return;
+    const instruction = editInstruction.trim();
+    if (!instruction) return;
+    setEditingTake(true);
+    const started = performance.now();
+    try {
+      const output = await engine.edit({ pcm: result.pcm, instruction, text: result.text });
+      const renderId = crypto.randomUUID();
+      const duration = output.pcm.length / 24000;
+      setResult({
+        id: renderId,
+        pcm: output.pcm,
+        stats: output.stats,
+        text: result.text,
+        voiceId: result.voiceId,
+        duration,
+        elapsedMs: performance.now() - started,
+        createdAt: Date.now(),
+        saved: null,
+        editedWith: instruction,
+      });
+      setEditInstruction('');
+      player.playPcm(
+        output.pcm,
+        {
+          id: renderId,
+          title: titleFromText(result.text),
+          subtitle: `${voice.name} · edited · ${formatDuration(duration)}`,
+          voiceId: result.voiceId,
+          voiceName: voice.name,
+          peaks: computePeaks(output.pcm, 160),
+          badge: settings.quality.toUpperCase(),
+          createdAt: Date.now(),
+        },
+        { autoplay: settings.autoPlay },
+      );
+      toast('Take edited.', 'success', instruction);
+      if (settings.autoSave && duration > 0.05) {
+        const saved = await saveGeneration({ pcm: output.pcm, text: result.text, voiceId: result.voiceId, stats: output.stats });
+        if (saved) setResult((current) => (current && current.id === renderId ? { ...current, saved } : current));
+      }
+    } catch (error) {
+      toast('The take could not be edited.', 'error', errorText(error));
+    } finally {
+      setEditingTake(false);
     }
   };
 
@@ -765,7 +820,39 @@ export function StudioPage({ onOpenSetup }: StudioPageProps) {
                   <span className="tag">{(result.stats.totalMs / 1000 / result.duration).toFixed(2)}× realtime</span>
                 )}
                 {result.stats?.tokens != null && <span className="tag">{result.stats.tokens} tokens</span>}
+                {result.editedWith && (
+                  <span className="tag tag--accent" title={result.editedWith}>
+                    <Icon name="wand" size={11} /> Edited
+                  </span>
+                )}
               </div>
+
+              {activeModel.capabilities.edit && (
+                <form
+                  className="render__edit"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void editCurrent();
+                  }}
+                >
+                  <label htmlFor="edit-take">Edit this take</label>
+                  <div className="render__edit-row">
+                    <input
+                      id="edit-take"
+                      className="input"
+                      value={editInstruction}
+                      maxLength={300}
+                      placeholder="e.g. sound happier, whisper the last sentence, add a laugh after the first line"
+                      onChange={(event) => setEditInstruction(event.target.value)}
+                      disabled={editingTake}
+                    />
+                    <button className="btn btn--primary btn--sm" type="submit" disabled={editingTake || !editInstruction.trim()}>
+                      <Icon name={editingTake ? 'loader' : 'wand'} size={14} className={editingTake ? 'spin' : undefined} />
+                      {editingTake ? 'Editing…' : 'Edit'}
+                    </button>
+                  </div>
+                </form>
+              )}
             </section>
           ) : (
             <section className="card render-empty">

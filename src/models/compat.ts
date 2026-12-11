@@ -97,6 +97,7 @@ export function capabilityLabel(capability: keyof ModelCapabilities): string {
     seed: 'Deterministic seed',
     watermark: 'Watermark',
     arabic: 'Arabic',
+    edit: 'Edit takes',
   };
   return labels[capability];
 }

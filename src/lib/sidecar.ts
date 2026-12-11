@@ -154,3 +154,51 @@ export async function synthesizeWithSidecar({
   onChunk?.(pcm, pcm.length);
   return { pcm, sampleRate: audio.sampleRate, stats: null };
 }
+
+function toBase64(pcm: Float32Array): string {
+  const bytes = new Uint8Array(pcm.buffer, pcm.byteOffset, pcm.byteLength);
+  let binary = '';
+  const step = 0x8000;
+  for (let index = 0; index < bytes.length; index += step) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + step));
+  }
+  return btoa(binary);
+}
+
+export interface SidecarEditOptions {
+  baseUrl: string;
+  token: string;
+  /** The take to rework: mono float32 PCM at 24 kHz. */
+  pcm: Float32Array;
+  /** What to change, e.g. "make it sound happier" or "add a laugh after the first sentence". */
+  instruction: string;
+  /** The script of the take, when the model uses it to align the edit. */
+  text?: string;
+  language?: string;
+  seed?: string;
+  signal?: AbortSignal;
+}
+
+/** Reworks an existing take on a model with the "edit" capability (POST /edit). */
+export async function editWithSidecar({ baseUrl, token, pcm, instruction, text, language, seed, signal }: SidecarEditOptions): Promise<SidecarSynthesisResult> {
+  if (!pcm.length) throw new Error('There is no audio to edit.');
+  if (!instruction.trim()) throw new Error('Describe the change to make.');
+  const response = await fetch(`${baseUrl}/edit`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify({
+      audio: toBase64(pcm),
+      sampleRate: 24000,
+      instruction: instruction.trim(),
+      text: text || undefined,
+      language: language || undefined,
+      seed: seed || undefined,
+    }),
+    signal,
+  });
+  const body = (await response.json().catch(() => null)) as { pcm?: unknown; sampleRate?: number; stats?: SpeechStats; error?: string } | null;
+  if (!response.ok) throw new Error(`The edit failed: ${body?.error || `${response.status} ${response.statusText}`}`);
+  const result = toFloat32(body?.pcm);
+  if (!result?.length) throw new Error('The sidecar returned no audio.');
+  return { pcm: result, sampleRate: body?.sampleRate || 24000, stats: body?.stats || null };
+}

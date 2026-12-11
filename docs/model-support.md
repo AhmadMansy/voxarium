@@ -203,7 +203,10 @@ with a random 32-byte token. The server prints `VOXARIUM_READY {"port": N}` as
 soon as it listens, then loads the model in the background. `GET /health` reports
 `{ready, stage, error, device}`; `GET /voices` lists the model's voices plus the
 user's reference clips; `POST /synthesize` returns base64 float32 PCM resampled
-to 24 kHz. Every request needs the bearer token.
+to 24 kHz. Models with the `edit` capability also accept `POST /edit` with
+`{audio, instruction, text?}` (the take as base64 float32 PCM at 24 kHz) and return a
+new take the same way; the adapter implements `edit(request)`, and other adapters answer
+501. Every request needs the bearer token.
 
 The first start of a model runs with `--prepare`: auxiliary assets (vocoders,
 codecs, G2P dictionaries) may be fetched, a test sentence is generated, and a
@@ -231,7 +234,7 @@ blob hash). Users can add their own clips to `userData/voices/references`
 | `great` | Meets the recommended RAM/VRAM and disk targets |
 | `runs` | Meets the minimum, below the recommendation |
 | `cpu` | Sidecar model without the preferred GPU; expect slow CPU inference |
-| `too-heavy` | Below minimum RAM or insufficient free disk |
+| `too-heavy` | Below minimum RAM, insufficient free disk, or a GPU-only model without enough VRAM |
 
 Every level includes human-readable reasons (“Needs about 16 GB of RAM; this
 machine reports 8 GB”). Sidecar models also show VRAM requirements, and the download
@@ -239,12 +242,28 @@ button is disabled when the disk check fails. Hardware is sampled in Electron
 (`electron/models/hardware.cjs`), including GPU preference and a WebGPU likelihood
 signal.
 
+Models whose runtime cannot offload to the CPU set `hardware.gpuRequired`. For them a
+GPU below `minVramGb` is `too-heavy` with a reason ("Needs a GPU with at least 20 GB of
+VRAM and cannot run on the CPU. The largest GPU here has 12 GB."), the supervisor
+refuses to start them on the CPU, and adapters call `ctx.require_gpu(min_vram_gb)`
+to fail clearly at load time.
+
 ## License gates
 
-- `requiresLicenseAck` is true for restricted, review-required, or explicitly
-  non-commercial licenses.
-- `licenseAcknowledged` requires an acknowledgment for the **same license ID**;
-  changing a model's license invalidates old acknowledgments.
+- `requiresLicenseAck` is true for restricted, review-required, explicitly
+  non-commercial, or **conditional** licenses.
+- A license is conditional when it has `conditions`: `revenueCapUsd`,
+  `noHostedService`, `attribution`, `baseModelLicense`, `outputsRestricted` or
+  `inheritedFrom`. `commercial` stays a plain boolean for filtering; the badge reads
+  "conditional" and the model card lists each condition in plain words
+  (`licenseConditions`).
+- `licenseAcknowledged` requires an acknowledgment for the **same license key**:
+  the license ID, plus a hash of the conditions when there are any
+  (`licenseAckKey`, mirrored in `electron/models/registry.cjs`). Changing a model's
+  license or its conditions invalidates old acknowledgments.
+- A license with `conditions.attribution` records the credit on each take
+  (`meta.attribution`). History shows it with a **Copy credit** button and repeats it
+  in the export confirmation; the local API returns it as `license.attribution`.
 - Restricted models carry a visible badge and an acknowledgment gate in the Models
   page and setup flow. Activation and import re-check the gate in the main process,
   so renderer bypasses cannot silently enable a restricted model.
@@ -277,8 +296,8 @@ Capabilities come from the manifest and drive the UI:
 - **Batch:** validates every line's voice and language against the active model,
   blocks generation for incompatible rows, and offers “Switch all” to the model's
   default voice.
-- **History:** each take stores `modelId`, `modelName`, `runtime`, `license` and
-  capability data. “Reuse settings” restores model, voice and language.
+- **History:** each take stores `modelId`, `modelName`, `runtime`, `license`,
+  the license credit when one is required, and capability data. “Reuse settings” restores model, voice and language.
 
 ## Per-model settings
 
@@ -331,9 +350,9 @@ network access. The flow is:
 first-run chooser -> inspect gated model -> setup install -> verify -> activate -> synthesize -> visit every page -> switch refusal -> uninstall
 ```
 
-It also asserts that the chooser lists all 17 models, that a gated model exposes its
-license and the Hugging Face gate, that the **Runtime packs** panel lists all 17 packs
-(uv, Python and 13 buildable sidecars), that a fresh profile can install and activate Phonon 31M
+It also asserts that the chooser lists every model in the manifest, that a gated model exposes its
+license and the Hugging Face gate, that the **Runtime packs** panel lists every pack
+(uv, Python and one buildable sidecar per sidecar model), that a fresh profile can install and activate Phonon 31M
 from setup, that a refused switch leaves the previous model active, that Settings
 reports the active model and runtime, and that the renderer reports no console or
 page errors while visiting the studio, models, voices, history, batch and settings

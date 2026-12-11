@@ -219,6 +219,8 @@ export interface GenerationMeta {
   language: Language;
   arabicVariety?: string;
   conditions: Conditions;
+  /** Credit the model's license asks for, recorded when the take was made. */
+  attribution?: string;
   /** Where the take came from: the Studio, or the local API (CLI/MCP/other apps). */
   source?: 'studio' | 'api';
 }

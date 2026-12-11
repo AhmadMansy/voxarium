@@ -20,6 +20,27 @@ export interface ModelCapabilities {
   seed: boolean;
   watermark: boolean;
   arabic: boolean;
+  /** Can rework an existing take (emotion, style, sounds) from instructions. */
+  edit?: boolean;
+}
+
+/**
+ * Terms that a plain commercial yes/no cannot express. Any of them makes the
+ * license "conditional": it needs an acknowledgment and each one is listed.
+ */
+export interface LicenseConditions {
+  /** Commercial use only below this annual revenue, in US dollars. */
+  revenueCapUsd?: number;
+  /** The model may not be offered to others as a hosted service. */
+  noHostedService?: boolean;
+  /** Credit text that must accompany published output. */
+  attribution?: string;
+  /** Terms of a base model that also apply, e.g. "Llama 3.2 Community License". */
+  baseModelLicense?: string;
+  /** The generated audio itself carries usage restrictions. */
+  outputsRestricted?: boolean;
+  /** The weights inherit terms from another model, e.g. "k2-fsa/OmniVoice (CC-BY-NC-4.0)". */
+  inheritedFrom?: string;
 }
 
 export interface ModelLicense {
@@ -30,6 +51,7 @@ export interface ModelLicense {
   review?: boolean;
   watermark?: boolean;
   url: string;
+  conditions?: LicenseConditions;
 }
 
 export interface ModelLanguage {
@@ -56,6 +78,8 @@ export interface ModelHardware {
   minVramGb: number;
   recVramGb: number;
   diskGb: number;
+  /** The runtime cannot offload to the CPU: below minVramGb the model is refused, not slowed. */
+  gpuRequired?: boolean;
 }
 
 export interface ModelDefaults {

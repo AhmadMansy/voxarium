@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { VoiceInfo } from '../types';
 import type { LicenseAck, ModelInstallState, ModelManifest } from '../models/types';
-import { requiresLicenseAck, licenseAcknowledged } from '../models/license';
+import { requiresLicenseAck, licenseAcknowledged, licenseConditions, licenseAttribution } from '../models/license';
 
 /**
  * Helpers for requests that arrive from the local API, CLI or MCP clients. They
@@ -74,6 +74,8 @@ export function describeModel(
       commercial: model.license.commercial,
       acknowledgment_required: requiresLicenseAck(model),
       acknowledged: licensed,
+      conditions: licenseConditions(model.license),
+      attribution: licenseAttribution(model.license),
     },
     languages: model.languages.map((language) => language.code),
     capabilities: model.capabilities,

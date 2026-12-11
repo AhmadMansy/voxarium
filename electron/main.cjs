@@ -27,7 +27,7 @@ const { probeHardware } = require('./models/hardware.cjs');
 const { createSidecarSupervisor } = require('./models/sidecar.cjs');
 const { goldenSynthesis } = require('./models/verify.cjs');
 const { createRuntimeManager, runtimeDir } = require('./models/runtimes.cjs');
-const { loadManifests, getModel } = require('./models/registry.cjs');
+const { loadManifests, getModel, requiresLicenseAck: registryRequiresLicenseAck } = require('./models/registry.cjs');
 const { createEngineBridge } = require('./integrations/bridge.cjs');
 const { createApiServer } = require('./integrations/api-server.cjs');
 const { createIntegrations, DEFAULT_PORT } = require('./integrations/service.cjs');
@@ -169,7 +169,7 @@ function modelRuntime(model) {
 }
 
 function requiresLicenseAck(model) {
-  return Boolean(model.license.restricted || model.license.review || model.license.commercial === false);
+  return registryRequiresLicenseAck(model);
 }
 
 async function hardware(force = false) {

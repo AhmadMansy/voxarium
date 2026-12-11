@@ -8,7 +8,8 @@ the app can show progress. Every request must carry the per-session bearer
 token from ``VOXARIUM_SIDECAR_TOKEN``.
 
 Adapters live in ``adapters/<name>.py`` and expose ``load(ctx)`` returning an
-object with ``voices()`` and ``synthesize(request) -> (float32 mono, sample_rate)``.
+object with ``voices()`` and ``synthesize(request) -> (float32 mono, sample_rate)``,
+and optionally ``edit(request)`` (same return) for models with the "edit" capability.
 Audio is resampled to the app's 24 kHz pipeline before it is returned.
 """
 from __future__ import annotations
@@ -25,6 +26,8 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 OUTPUT_RATE = 24000
+# An edit request carries a take as float32 PCM: 5 minutes at 24 kHz is about 39 MB in base64.
+MAX_REQUEST_BYTES = 64 * 1024 * 1024
 
 
 def log(message: str) -> None:
@@ -75,6 +78,15 @@ class Context:
         if vram + 0.25 < min_vram_gb:
             log(f"GPU has {vram:.1f} GB; this model needs about {min_vram_gb:g} GB, so it runs on the CPU.")
             return "cpu"
+        return "cuda"
+
+    def require_gpu(self, min_vram_gb: float) -> str:
+        """For runtimes that cannot offload to the CPU: refuse clearly instead of failing later."""
+        if self.device != "cuda":
+            raise RuntimeError(f"This model needs an NVIDIA GPU with at least {min_vram_gb:g} GB of VRAM and cannot run on the CPU.")
+        vram = self.cuda_memory_gb()
+        if vram + 0.25 < min_vram_gb:
+            raise RuntimeError(f"This model needs at least {min_vram_gb:g} GB of VRAM; this GPU has {vram:.1f} GB.")
         return "cuda"
 
     def torch_dtype(self, device: str):
@@ -258,10 +270,24 @@ def make_handler(state: State, ctx: Context, token: str):
                 return
             self._json(404, {"error": "Not found"})
 
+        def _audio(self, audio, rate: int, started: float):
+            audio = resample(to_mono_float32(audio), int(rate))
+            elapsed = time.perf_counter() - started
+            seconds = len(audio) / OUTPUT_RATE
+            self._json(
+                200,
+                {
+                    "pcm": base64.b64encode(audio.tobytes()).decode("ascii"),
+                    "sampleRate": OUTPUT_RATE,
+                    "stats": {"seconds": seconds, "elapsedMs": round(elapsed * 1000), "rtf": (elapsed / seconds) if seconds else None},
+                },
+            )
+
         def do_POST(self):
             if not self._authorized():
                 return
-            if not self.path.startswith("/synthesize"):
+            route = self.path.split("?", 1)[0]
+            if route not in ("/synthesize", "/edit"):
                 self._json(404, {"error": "Not found"})
                 return
             if not state.ready:
@@ -269,7 +295,13 @@ def make_handler(state: State, ctx: Context, token: str):
                 return
             try:
                 length = int(self.headers.get("content-length") or 0)
+                if length > MAX_REQUEST_BYTES:
+                    self._json(413, {"error": "The request is too large."})
+                    return
                 request = json.loads(self.rfile.read(length) or b"{}")
+                if route == "/edit":
+                    self._edit(request)
+                    return
                 text = str(request.get("text") or "").strip()
                 if not text:
                     self._json(400, {"error": "There is no text to speak."})
@@ -279,20 +311,34 @@ def make_handler(state: State, ctx: Context, token: str):
                     started = time.perf_counter()
                     request["seed"] = seed_everything(request.get("seed"))
                     audio, rate = state.model.synthesize(request)
-                    audio = resample(to_mono_float32(audio), int(rate))
-                    elapsed = time.perf_counter() - started
-                seconds = len(audio) / OUTPUT_RATE
-                self._json(
-                    200,
-                    {
-                        "pcm": base64.b64encode(audio.tobytes()).decode("ascii"),
-                        "sampleRate": OUTPUT_RATE,
-                        "stats": {"seconds": seconds, "elapsedMs": round(elapsed * 1000), "rtf": (elapsed / seconds) if seconds else None},
-                    },
-                )
+                    self._audio(audio, rate, started)
             except Exception as error:  # report adapter errors to the app instead of dropping the socket
                 traceback.print_exc()
                 self._json(500, {"error": f"{type(error).__name__}: {error}"})
+
+        def _edit(self, request: dict):
+            """Rework an existing take: `audio` is base64 float32 mono PCM at 24 kHz."""
+            edit = getattr(state.model, "edit", None)
+            if not callable(edit):
+                self._json(501, {"error": "This model cannot edit takes."})
+                return
+            instruction = str(request.get("instruction") or "").strip()
+            if not instruction:
+                self._json(400, {"error": "Describe the change to make."})
+                return
+            import numpy as np
+
+            raw = base64.b64decode(str(request.get("audio") or ""))
+            audio = np.frombuffer(raw[: len(raw) - len(raw) % 4], dtype=np.float32).copy()
+            if audio.size == 0:
+                self._json(400, {"error": "There is no audio to edit."})
+                return
+            request.update({"audio": audio, "sampleRate": OUTPUT_RATE, "instruction": instruction, "text": str(request.get("text") or "").strip()})
+            with state.lock:
+                started = time.perf_counter()
+                request["seed"] = seed_everything(request.get("seed"))
+                result, rate = edit(request)
+                self._audio(result, rate, started)
 
     return Handler
 

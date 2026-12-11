@@ -997,6 +997,20 @@ textarea.input {
   color: var(--warn);
 }
 
+.banner--info {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+
+.banner--info .banner__icon {
+  color: var(--accent);
+}
+
+.banner--info .banner__body span.mono {
+  color: var(--text);
+  user-select: text;
+}
+
 .banner__body {
   display: flex;
   flex-direction: column;

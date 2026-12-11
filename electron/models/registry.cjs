@@ -44,7 +44,47 @@ function hasPinnedFiles(id) {
   return model.files.length > 0 && model.files.every((file) => /^[a-f0-9]{64}$/i.test(file.sha256 || ''));
 }
 
+/** FNV-1a (32-bit) as 8 hex digits. Mirrors src/models/license.ts. */
+function fnv1a(text) {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, '0');
+}
+
+/**
+ * What a license acknowledgment is recorded against: the id, plus a hash of the
+ * conditions when there are any. Mirrors licenseAckKey in src/models/license.ts.
+ */
+function licenseAckKey(license) {
+  if (!license) return '';
+  const conditions = license.conditions || {};
+  const keys = Object.keys(conditions).filter((key) => {
+    const value = conditions[key];
+    return value !== undefined && value !== null && value !== false && value !== '';
+  });
+  if (!keys.length) return license.id;
+  const canonical = JSON.stringify(keys.sort().map((key) => [key, conditions[key]]));
+  return `${license.id}+${fnv1a(canonical)}`;
+}
+
+function isConditional(license) {
+  const c = (license && license.conditions) || {};
+  return Boolean(c.revenueCapUsd || c.noHostedService || c.attribution || c.baseModelLicense || c.outputsRestricted || c.inheritedFrom);
+}
+
+/** Same rule as src/models/license.ts: these models need an acknowledgment before install and use. */
+function requiresLicenseAck(model) {
+  const license = model.license || {};
+  return Boolean(license.restricted || license.review || license.commercial === false || isConditional(license));
+}
+
 module.exports = {
+  licenseAckKey,
+  isConditional,
+  requiresLicenseAck,
   loadManifests,
   getModel,
   modelDir,
