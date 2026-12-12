@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-30T00:00:00.000Z",
+  "generatedAt": "2026-12-12T00:00:00.000Z",
   "note": "Runtime packs are installed separately from the app and the model weights. Tool and interpreter packs download a pinned archive (size + SHA-256). Sidecar packs are built on the user's machine from a pinned recipe: an isolated virtual environment created by the pinned uv with the managed interpreter, pinned PyPI requirements (CUDA PyTorch on NVIDIA GPUs, CPU PyTorch otherwise), optional pinned source archives, and the bundled Voxarium adapter. No compiler is required for any recipe on Windows x64. Tool and Python packs carry per-platform `variants`; sidecar packs declare a support tier per platform in `support` (A verified, B builds, C experimental; missing = unsupported).",
   "packs": [
     {
@@ -327,8 +327,8 @@
       "id": "chatterbox-sidecar",
       "name": "Chatterbox runtime",
       "kind": "sidecar",
-      "version": "2",
-      "description": "chatterbox-tts with its pinned PyTorch 2.6 stack and the Perth watermarker.",
+      "version": "3",
+      "description": "chatterbox-tts 0.1.7 for its pinned PyTorch 2.6 stack, running the Multilingual V3 loader from the pinned GitHub source. Outputs carry the Perth watermark.",
       "homepage": "https://github.com/resemble-ai/chatterbox",
       "license": {
         "id": "MIT",
@@ -352,6 +352,15 @@
         "requirements": [
           "chatterbox-tts==0.1.7",
           "soxr"
+        ],
+        "sources": [
+          {
+            "name": "chatterbox",
+            "subdir": "src",
+            "url": "https://github.com/resemble-ai/chatterbox/archive/ab55923c27757c90cfcc407baa57dc25a7d25217.zip",
+            "size": 1478568,
+            "sha256": "19379659a7464e37237a63fbc788ad8c1d3c387f82b69765fe82099bb4e7f752"
+          }
         ]
       },
       "entry": {
@@ -1009,6 +1018,382 @@
       ],
       "sizeBytes": 3200000000,
       "installedBytes": 5400000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "ming-3-tts-sidecar",
+      "name": "Ming-3.0-tts runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "The Ming-3.0-tts inference code from its pinned GitHub source, on PyTorch 2.6 and Transformers 4.46. The optional pynini text normalizer is left out.",
+      "homepage": "https://github.com/inclusionAI/Ming-3.0-tts",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://opensource.org/licenses/MIT"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "ming",
+        "python": "3.12",
+        "torch": {
+          "cuda": "cu126",
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0"
+          }
+        },
+        "requirements": [
+          "transformers==4.46.3",
+          "tokenizers==0.20.3",
+          "accelerate==1.3.0",
+          "huggingface-hub==0.36.2",
+          "numpy",
+          "soundfile==0.12.1",
+          "tqdm==4.70.1",
+          "loguru==0.8.0",
+          "x-transformers==2.9.2",
+          "diffusers==0.33.0",
+          "onnxruntime==1.32.0",
+          "inflect==7.6.0",
+          "einops==0.8.2",
+          "packaging==26.4",
+          "soxr"
+        ],
+        "sources": [
+          {
+            "name": "ming-3.0-tts",
+            "url": "https://github.com/inclusionAI/Ming-3.0-tts/archive/c88c023ea6ccc08fd1e7a1d289cb6246c21deff1.zip",
+            "size": 5365186,
+            "sha256": "1f91400c58b70a685d0514f981c85b56d4be9dd67c2f624667113d1e16dcb6b8"
+          }
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "ming-3-tts"
+      ],
+      "sizeBytes": 3200000000,
+      "installedBytes": 5400000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "zonos3-mini-sidecar",
+      "name": "ZONOS3-Mini runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "Plain Transformers 4.57 with the checkpoint's own remote code, plus zyphra-textnorm for numbers, dates and units.",
+      "homepage": "https://github.com/Zyphra/ZONOS3-Mini",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "zonos3",
+        "python": "3.12",
+        "torch": {
+          "cuda": "cu128",
+          "packages": {
+            "torch": "2.8.0",
+            "torchaudio": "2.8.0"
+          }
+        },
+        "requirements": [
+          "transformers==4.57.3",
+          "zyphra-textnorm==0.3.2",
+          "soundfile",
+          "soxr"
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "zonos3-mini"
+      ],
+      "sizeBytes": 3200000000,
+      "installedBytes": 5400000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "kitten-tts-2-mini-sidecar",
+      "name": "Kitten TTS 2 runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "The kittenml package running the int8 ONNX graph on ONNX Runtime. CPU only: PyTorch comes from the CPU index and is used by the English G2P.",
+      "homepage": "https://github.com/KittenML/KittenTTS",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "kitten",
+        "python": "3.12",
+        "torch": {
+          "cuda": null,
+          "packages": {
+            "torch": "2.8.0",
+            "torchaudio": "2.8.0"
+          }
+        },
+        "requirements": [
+          "kittenml==0.9.9",
+          "soundfile",
+          "soxr"
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "kitten-tts-2-mini"
+      ],
+      "sizeBytes": 450000000,
+      "installedBytes": 1500000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "cosyvoice3-sidecar",
+      "name": "CosyVoice 3 runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "The CosyVoice inference code and its Matcha-TTS submodule from pinned GitHub sources. TensorRT, vLLM and DeepSpeed are left out.",
+      "homepage": "https://github.com/QwenAudio/CosyVoice",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "cosyvoice3",
+        "python": "3.12",
+        "torch": {
+          "cuda": "cu128",
+          "packages": {
+            "torch": "2.8.0",
+            "torchaudio": "2.8.0"
+          }
+        },
+        "requirements": [
+          "conformer==0.3.2",
+          "diffusers==0.29.0",
+          "hydra-core==1.3.2",
+          "HyperPyYAML==1.2.3",
+          "inflect==7.3.1",
+          "librosa==0.10.2",
+          "lightning==2.2.4",
+          "modelscope==1.20.0",
+          "omegaconf==2.3.0",
+          "onnxruntime>=1.20",
+          "openai-whisper==20250625",
+          "pyarrow==18.1.0",
+          "transformers==4.51.3",
+          "x-transformers==2.11.24",
+          "wetext==0.0.4",
+          "tiktoken==0.14.0",
+          "regex==2026.12.10",
+          "soundfile",
+          "soxr"
+        ],
+        "sources": [
+          {
+            "name": "cosyvoice",
+            "url": "https://github.com/QwenAudio/CosyVoice/archive/06becc8476ae40d1cb9afe8143e7311e650a301c.zip",
+            "size": 1633724,
+            "sha256": "0d15ae0e3da2fe31fd063122143d65d6906882f18dbcd013bc4603f722a0fa0b"
+          },
+          {
+            "name": "matcha-tts",
+            "url": "https://github.com/shivammehta25/Matcha-TTS/archive/dd9105b34bf2be2230f4aa1e4769fb586a3c824e.zip",
+            "size": 525858,
+            "sha256": "75701744385a813822b2561b02562e4efe5e241d0142c21969642fcb15f61c15"
+          }
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "cosyvoice3"
+      ],
+      "sizeBytes": 3400000000,
+      "installedBytes": 5800000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "lfm3-audio-sidecar",
+      "name": "LFM3-Audio runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "Plain Transformers 5.20 with the checkpoint's own remote code and the bundled Liquid codec. No vLLM or SGLang.",
+      "homepage": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+      "license": {
+        "id": "LFM-Open-1.0",
+        "name": "LFM Open License v1.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/main/LICENSE"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "lfm3",
+        "python": "3.12",
+        "torch": {
+          "cuda": "cu128",
+          "packages": {
+            "torch": "2.8.0",
+            "torchaudio": "2.8.0"
+          }
+        },
+        "requirements": [
+          "transformers==5.20.2",
+          "accelerate",
+          "librosa==1.0.1",
+          "soundfile",
+          "soxr"
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "lfm3-audio"
+      ],
+      "sizeBytes": 3200000000,
+      "installedBytes": 5400000000,
+      "support": {
+        "win32-x64": "C",
+        "linux-x64": "C",
+        "darwin-arm64": "C"
+      }
+    },
+    {
+      "id": "pocket-tts-sidecar",
+      "name": "Pocket TTS runtime",
+      "kind": "sidecar",
+      "version": "1",
+      "description": "Kyutai's pocket-tts package. CPU only: PyTorch comes from the CPU index, about 200 MB.",
+      "homepage": "https://github.com/kyutai-labs/pocket-tts",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://opensource.org/licenses/MIT"
+      },
+      "available": true,
+      "importable": true,
+      "build": {
+        "adapter": "pocket",
+        "python": "3.12",
+        "torch": {
+          "cuda": null,
+          "packages": {
+            "torch": "2.8.0"
+          }
+        },
+        "requirements": [
+          "pocket-tts==4.0.1",
+          "soundfile",
+          "soxr"
+        ]
+      },
+      "entry": {
+        "server": "start.py",
+        "python": {
+          "win32": "venv/Scripts/python.exe",
+          "default": "venv/bin/python"
+        }
+      },
+      "requires": [
+        "uv",
+        "python-3.12"
+      ],
+      "provides": [
+        "pocket-tts"
+      ],
+      "sizeBytes": 300000000,
+      "installedBytes": 900000000,
       "support": {
         "win32-x64": "C",
         "linux-x64": "C",

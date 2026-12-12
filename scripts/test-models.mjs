@@ -176,11 +176,44 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
 
   await test('gated repositories are pinned and flagged for a token', () => {
     const gated = MODELS.filter((model) => model.gated).map((model) => model.id).sort();
-    assert.deepEqual(gated, ['openaudio-s1-mini', 'phonon-40m-multilingual']);
+    assert.deepEqual(gated, ['openaudio-s1-mini', 'phonon-40m-multilingual', 'pocket-tts']);
     const phonon40 = getModel('phonon-40m-multilingual');
     assert.deepEqual(phonon40.files.map((file) => file.name), getModel('phonon-31m-en').files.map((file) => file.name));
     assert.equal(phonon40.license.restricted, true);
     assert.equal(phonon40.license.commercial, false);
+  });
+
+  await test('milestone 3 models carry their verified licenses, files and recipes', () => {
+    // Revenue-capped and attribution licenses are conditional: shown as such and acknowledged per term.
+    const lfm = getModel('lfm3-audio');
+    assert.equal(lfm.license.conditions.revenueCapUsd, 10000000);
+    assert.equal(license.isConditional(lfm.license), true);
+    assert.equal(requiresLicenseAck(lfm), true);
+    assert.match(license.licenseConditions(lfm.license)[0], /USD 10,000,000/);
+    const pocket = getModel('pocket-tts');
+    assert.equal(requiresLicenseAck(pocket), true);
+    assert.match(license.licenseAttribution(pocket.license), /Kyutai Pocket TTS/);
+    for (const id of ['ming-3-tts', 'zonos3-mini', 'kitten-tts-2-mini', 'cosyvoice3']) {
+      const model = getModel(id);
+      assert.equal(model.license.commercial, true, id);
+      assert.equal(requiresLicenseAck(model), false, `${id} has a permissive license`);
+    }
+    // Arabic only where the model card lists it.
+    for (const id of ['zonos3-mini', 'lfm3-audio', 'chatterbox']) assert.equal(getModel(id).capabilities.arabic, true, id);
+    for (const id of ['ming-3-tts', 'kitten-tts-2-mini', 'cosyvoice3', 'pocket-tts']) assert.equal(getModel(id).capabilities.arabic, false, id);
+    // Chatterbox runs the Multilingual V3 checkpoint from the pinned source, not the PyPI loader.
+    const chatterbox = getModel('chatterbox');
+    assert.ok(chatterbox.files.some((file) => file.name === 't3_mtl23ls_v3.safetensors' && file.quality));
+    assert.ok(!chatterbox.files.some((file) => file.name === 't3_mtl23ls_v2.safetensors'));
+    const chatterboxPack = runtimeCatalog.packs.find((entry) => entry.id === 'chatterbox-sidecar');
+    assert.equal(chatterboxPack.build.sources[0].subdir, 'src');
+    assert.match(runtimesLib.startScript(chatterboxPack, 'linux'), /os\.path\.join\(HERE, "src", "chatterbox", "src"\)/);
+    // CPU-only recipes ask for no CUDA build, and their models never need VRAM.
+    for (const id of ['kitten-tts-2-mini', 'pocket-tts']) {
+      const pack = runtimeCatalog.packs.find((entry) => entry.id === `${id}-sidecar`);
+      assert.equal(pack.build.torch.cuda, null, id);
+      assert.equal(getModel(id).hardware.minVramGb, 0, id);
+    }
   });
 
   await test('qualities come from manifest files', () => {

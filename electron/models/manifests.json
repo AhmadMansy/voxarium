@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-01T05:09:08.207Z",
+  "generatedAt": "2026-12-12T04:35:24.248Z",
   "defaultModelId": "phonon-31m-en",
   "voiceCatalog": {
     "repo": "gradium/phonon-voices",
@@ -50,7 +50,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "phonon-safetensors",
@@ -204,7 +205,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "phonon-safetensors",
@@ -396,7 +398,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "kokoro-voice-pack",
@@ -1017,7 +1020,8 @@
         "speed": false,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "supertonic-style",
@@ -1255,7 +1259,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "silma-reference",
@@ -1321,16 +1326,16 @@
       "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
       "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
       "id": "chatterbox",
-      "name": "Chatterbox Multilingual",
+      "name": "Chatterbox Multilingual V3",
       "shortName": "Chatterbox",
       "family": "Resemble AI",
-      "description": "0.5B multilingual model with 23 languages, zero-shot cloning and exaggeration control. Outputs carry a Perth watermark.",
+      "description": "0.5B multilingual model with 23 languages, zero-shot cloning and exaggeration control. V3 improves speaker similarity and cuts hallucinated speech. Outputs carry a Perth watermark.",
       "runtime": "sidecar",
       "runtimeLabel": "Local sidecar · Python",
       "repo": "ResembleAI/chatterbox",
       "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
       "rating": 8,
-      "ratingNotes": "Strong cloning and emotion for its size; watermark and a heavier runtime are the trade-offs.",
+      "ratingNotes": "Strong cloning and emotion for its size, with Arabic; V3 is steadier across languages. Watermark and a heavier runtime are the trade-offs.",
       "license": {
         "id": "MIT",
         "name": "MIT License",
@@ -1494,7 +1499,8 @@
         "speed": true,
         "seed": true,
         "watermark": true,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "chatterbox-reference",
@@ -1530,7 +1536,7 @@
         "packId": "chatterbox-sidecar",
         "reason": "Chatterbox runs in its own Python environment, which is built on this computer when you install the model."
       },
-      "estimatedBytes": 3208951748,
+      "estimatedBytes": 3208951924,
       "files": [
         {
           "name": "ve.pt",
@@ -1539,9 +1545,9 @@
           "required": true
         },
         {
-          "name": "t3_mtl23ls_v2.safetensors",
-          "size": 2143989752,
-          "sha256": "b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75",
+          "name": "t3_mtl23ls_v3.safetensors",
+          "size": 2143989928,
+          "sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953",
           "required": true,
           "quality": "f32"
         },
@@ -1585,7 +1591,7 @@
         }
       },
       "order": 5,
-      "downloadBytes": 3208951748
+      "downloadBytes": 3208951924
     },
     {
       "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
@@ -1703,7 +1709,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "openaudio-reference",
@@ -1929,7 +1936,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "qwen-reference",
@@ -2296,7 +2304,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "omnivoice-reference",
@@ -2682,7 +2691,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "voxcpm-reference",
@@ -3010,7 +3020,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "moss-reference",
@@ -3258,7 +3269,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "breeze-reference",
@@ -3524,7 +3536,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "audio8-reference",
@@ -3704,7 +3717,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "index-reference",
@@ -3928,7 +3942,8 @@
         "speed": true,
         "seed": true,
         "watermark": false,
-        "arabic": true
+        "arabic": true,
+        "edit": false
       },
       "voices": {
         "format": "xtts-reference",
@@ -4080,7 +4095,8 @@
         "speed": true,
         "seed": false,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "piper-voice",
@@ -4272,7 +4288,8 @@
         "speed": false,
         "seed": true,
         "watermark": false,
-        "arabic": false
+        "arabic": false,
+        "edit": false
       },
       "voices": {
         "format": "reference-audio",
@@ -4351,6 +4368,3032 @@
       "filesVerified": true,
       "order": 16,
       "downloadBytes": 634337562
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "ming-3-tts",
+      "name": "Ming-3.0-tts 0.5B",
+      "shortName": "Ming-3.0",
+      "family": "Ant Group (inclusionAI)",
+      "description": "A 0.5B model in seven languages with cloning from a clip, three built-in English voices, natural-language direction and inline sound tags. No Arabic.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · Python (Ming-3.0-tts source)",
+      "repo": "inclusionAI/Ming-3.0-tts-0.5B",
+      "revision": "ffd36ab5764c39c7e5565dfed66a3aeeced58ab9",
+      "rating": 9,
+      "ratingNotes": "Top open-weights model on the Artificial Analysis Controlled Voice and Pronunciation boards in October 2026, under MIT. Seven languages only.",
+      "license": {
+        "id": "MIT",
+        "name": "MIT License",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/main/LICENSE"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "name": "English",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "zh",
+          "name": "Chinese",
+          "locale": "zh-CN",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ja",
+          "name": "Japanese",
+          "locale": "ja-JP",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ko",
+          "name": "Korean",
+          "locale": "ko-KR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "locale": "de-DE",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "locale": "fr-FR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "locale": "es-ES",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": true,
+        "cloneKind": "local",
+        "multiSpeaker": false,
+        "emotion": true,
+        "nonVerbal": true,
+        "streaming": false,
+        "phonemes": false,
+        "normalization": false,
+        "speed": false,
+        "seed": true,
+        "watermark": false,
+        "arabic": false,
+        "edit": false
+      },
+      "voices": {
+        "format": "ming-voice",
+        "note": "Three built-in English voices plus local reference clones."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 8,
+        "recRamGb": 16,
+        "minVramGb": 3,
+        "recVramGb": 6,
+        "diskGb": 3.1
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "auto",
+        "temperature": 0.3,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "flagship",
+        "local-runtime",
+        "clone",
+        "multilingual",
+        "commercial"
+      ],
+      "estimatedBytes": 3003265645,
+      "files": [
+        {
+          "name": "LICENSE",
+          "size": 1067,
+          "sha256": "",
+          "gitSha1": "fc637dcc53bd81e03b6b896e632eee77b0e4ccae",
+          "required": true
+        },
+        {
+          "name": "added_tokens.json",
+          "size": 1785,
+          "sha256": "",
+          "gitSha1": "6ed12db23265d04f85fef76b45a75fe6e0a2c5d9",
+          "required": true
+        },
+        {
+          "name": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+          "required": true
+        },
+        {
+          "name": "config.json",
+          "size": 4754,
+          "sha256": "",
+          "gitSha1": "3b33bfbb7b316f212e3baa4c36b9469666305aa5",
+          "required": true
+        },
+        {
+          "name": "configuration.json",
+          "size": 51,
+          "sha256": "",
+          "gitSha1": "b120f7ddae024b7ce9634614656c5120a241fa20",
+          "required": true
+        },
+        {
+          "name": "merges.txt",
+          "size": 1671853,
+          "sha256": "",
+          "gitSha1": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+          "required": true
+        },
+        {
+          "name": "model.safetensors",
+          "size": 2959055504,
+          "sha256": "45c4d78d8ad6b1d942e3da86ba035fece02de569f7b2ca7e9d121dfaf18d674c",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size": 2726,
+          "sha256": "",
+          "gitSha1": "cfdd7ee20831ec9f4dc5db451063915b94381ce3",
+          "required": true
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 11431389,
+          "sha256": "87d54ca3b44ea2f822ba39a0a45cb1b61644bd6606d9d3536dea75367bffb06d",
+          "required": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 16260,
+          "sha256": "",
+          "gitSha1": "d26ca5cf2e50334e29ff075de13e7b3bed3c383b",
+          "required": true
+        },
+        {
+          "name": "vocab.json",
+          "size": 2776833,
+          "sha256": "",
+          "gitSha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "ming-3-tts-sidecar",
+        "reason": "Ming-3.0 runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "expression": {
+        "note": "A direction steers the delivery (with a reference clip, the clip still sets the voice). Sound tags go anywhere in the text. From the Ming-3.0-tts cookbook.",
+        "instruction": {
+          "label": "Delivery direction",
+          "placeholder": "Speak in a warm, intimate storytelling voice, unhurried.",
+          "examples": [
+            "Speak in a warm, intimate storytelling voice, unhurried.",
+            "Sound like an encouraging sports coach, energetic and firm without shouting."
+          ],
+          "maxLength": 300
+        },
+        "tags": [
+          {
+            "token": "[Breathing]",
+            "label": "Breath",
+            "kind": "sound"
+          },
+          {
+            "token": "[Laughter]",
+            "label": "Laughter",
+            "kind": "sound"
+          },
+          {
+            "token": "[Sigh]",
+            "label": "Sigh",
+            "kind": "sound"
+          },
+          {
+            "token": "[Cough]",
+            "label": "Cough",
+            "kind": "sound"
+          },
+          {
+            "token": "[Uhm]",
+            "label": "Uhm",
+            "kind": "sound"
+          },
+          {
+            "token": "[Surprise-oh]",
+            "label": "Surprised \"oh\"",
+            "kind": "sound"
+          },
+          {
+            "token": "[Question-huh]",
+            "label": "Questioning \"huh\"",
+            "kind": "sound"
+          }
+        ]
+      },
+      "order": 17,
+      "downloadBytes": 3003265645
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "zonos3-mini",
+      "name": "ZONOS3-Mini",
+      "shortName": "ZONOS3",
+      "family": "Zyphra",
+      "description": "A sparse mixture-of-experts model (800M total, about 100M active) in 43 languages, Arabic included, with 27 release voices and cloning from a clip. 44.1 kHz output.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · Python (Transformers)",
+      "repo": "Zyphra/ZONOS3-Mini-hf",
+      "revision": "e39d30df560125d9c434acd5cb0e83e4c2d64e0d",
+      "rating": 8,
+      "ratingNotes": "Widest language coverage of any permissive model here, light enough for the CPU. Arabic has no release voice and no text normalization yet.",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://huggingface.co/Zyphra/ZONOS3-Mini-hf"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "name": "English",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "en-GB",
+          "name": "English (UK)",
+          "locale": "en-GB",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ar",
+          "name": "Arabic",
+          "locale": "ar-SA",
+          "quality": "medium",
+          "arabic": true,
+          "varieties": [
+            {
+              "code": "arb",
+              "name": "Modern Standard Arabic"
+            }
+          ],
+          "defaultVariety": "arb"
+        },
+        {
+          "code": "bg",
+          "name": "Bulgarian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "bn",
+          "name": "Bengali",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "cs",
+          "name": "Czech",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "da",
+          "name": "Danish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "el",
+          "name": "Greek",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fi",
+          "name": "Finnish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "gu",
+          "name": "Gujarati",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "he",
+          "name": "Hebrew",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "hi",
+          "name": "Hindi",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "hu",
+          "name": "Hungarian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "id",
+          "name": "Indonesian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "it",
+          "name": "Italian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ja",
+          "name": "Japanese",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ka",
+          "name": "Georgian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "kn",
+          "name": "Kannada",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ko",
+          "name": "Korean",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ml",
+          "name": "Malayalam",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "mr",
+          "name": "Marathi",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ms",
+          "name": "Malay",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "nl",
+          "name": "Dutch",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "no",
+          "name": "Norwegian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "or",
+          "name": "Odia",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pa",
+          "name": "Punjabi",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pl",
+          "name": "Polish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pt",
+          "name": "Portuguese (Brazil)",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ro",
+          "name": "Romanian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ru",
+          "name": "Russian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "sk",
+          "name": "Slovak",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "sv",
+          "name": "Swedish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ta",
+          "name": "Tamil",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "te",
+          "name": "Telugu",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "th",
+          "name": "Thai",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "tl",
+          "name": "Tagalog",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "tr",
+          "name": "Turkish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "uk",
+          "name": "Ukrainian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ur",
+          "name": "Urdu",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "vi",
+          "name": "Vietnamese",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "zh",
+          "name": "Mandarin Chinese",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": true,
+        "cloneKind": "local",
+        "multiSpeaker": false,
+        "emotion": false,
+        "nonVerbal": false,
+        "streaming": false,
+        "phonemes": false,
+        "normalization": true,
+        "speed": false,
+        "seed": true,
+        "watermark": false,
+        "arabic": true,
+        "edit": false
+      },
+      "voices": {
+        "format": "zonos3-voice",
+        "note": "27 release voices in 11 languages plus local reference clones. Every voice can speak every language."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 8,
+        "recRamGb": 16,
+        "minVramGb": 3,
+        "recVramGb": 6,
+        "diskGb": 2.4
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "auto",
+        "temperature": 0.75,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "local-runtime",
+        "clone",
+        "multilingual",
+        "arabic",
+        "cpu-friendly",
+        "commercial"
+      ],
+      "estimatedBytes": 2394648097,
+      "files": [
+        {
+          "name": "NOTICE",
+          "size": 1020,
+          "sha256": "",
+          "gitSha1": "66aa3a200852ee4d4a14c146c762d0788764704c",
+          "required": true
+        },
+        {
+          "name": "config.json",
+          "size": 6717,
+          "sha256": "",
+          "gitSha1": "478ce6346f58ab330bcece778b0953bf3e339691",
+          "required": true
+        },
+        {
+          "name": "configuration_zonos3.py",
+          "size": 5452,
+          "sha256": "",
+          "gitSha1": "c34ab48145f9b1d93b36bb6ee44b0fb98a89dabd",
+          "required": true
+        },
+        {
+          "name": "licenses/ZONOS3-MIT.txt",
+          "size": 1069,
+          "sha256": "",
+          "gitSha1": "382d4b641c29a10579149683e735eeea612d25b1",
+          "required": true
+        },
+        {
+          "name": "licenses/antspeaker-Apache-2.0.txt",
+          "size": 11358,
+          "sha256": "",
+          "gitSha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "required": true
+        },
+        {
+          "name": "licenses/torchaudio-BSD-2-Clause.txt",
+          "size": 1338,
+          "sha256": "",
+          "gitSha1": "1bec23eaf1dd562ae3d3216420b1b1bbfbd39cbc",
+          "required": true
+        },
+        {
+          "name": "licenses/transformers-Apache-2.0.txt",
+          "size": 11418,
+          "sha256": "",
+          "gitSha1": "68b7d66c97d66c58de883ed0c451af2b3183e6f3",
+          "required": true
+        },
+        {
+          "name": "model.safetensors",
+          "size": 2393730512,
+          "sha256": "2d84a7b35c8e8bd4e962de84616285cf46ced398df016d7391f8cd2324985cb3",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "modeling_zonos3.py",
+          "size": 73199,
+          "sha256": "",
+          "gitSha1": "b32a2f3bafb540af1ffedca3c819e28c4956a230",
+          "required": true
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size": 131,
+          "sha256": "",
+          "gitSha1": "afa7914b5f636551fc4b6fad8feeabb3788d5c99",
+          "required": true
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 561504,
+          "sha256": "",
+          "gitSha1": "9ac0db77d071ffb4af13e63f704d2c08210a8fd9",
+          "required": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 1355,
+          "sha256": "",
+          "gitSha1": "5b5a78b3216bd97701e66e4113d68bf8d1a17b3b",
+          "required": true
+        },
+        {
+          "name": "voices.json",
+          "size": 3064,
+          "sha256": "",
+          "gitSha1": "876e179f39150ff9584ca65bfa4a0f63716ce440",
+          "required": true
+        },
+        {
+          "name": "voices.safetensors",
+          "size": 239960,
+          "sha256": "da2377fb4c530dda80ae7aba71be99f032fa33377b447cbac706e376ce972c0b",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "zonos3-mini-sidecar",
+        "reason": "ZONOS3 runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "order": 18,
+      "downloadBytes": 2394648097
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "kitten-tts-2-mini",
+      "name": "Kitten TTS 2 Mini",
+      "shortName": "Kitten 2 Mini",
+      "family": "KittenML",
+      "description": "An 82M model as an 83 MB int8 ONNX graph: 16 languages with built-in voices, faster than real time on any CPU.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · ONNX Runtime (CPU)",
+      "repo": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "rating": 7,
+      "ratingNotes": "Kokoro-class quality at a fraction of the size, Apache-2.0. Fixed voices, no cloning.",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://huggingface.co/KittenML/kitten-tts-2-mini"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "name": "English",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "locale": "de-DE",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "locale": "es-ES",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "it",
+          "name": "Italian",
+          "locale": "it-IT",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pt",
+          "name": "Portuguese",
+          "locale": "pt-BR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ru",
+          "name": "Russian",
+          "locale": "ru-RU",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "locale": "fr-FR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "hi",
+          "name": "Hindi",
+          "locale": "hi-IN",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "da",
+          "name": "Danish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fi",
+          "name": "Finnish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ja",
+          "name": "Japanese",
+          "locale": "ja-JP",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ko",
+          "name": "Korean",
+          "locale": "ko-KR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "nl",
+          "name": "Dutch",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "sv",
+          "name": "Swedish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "sw",
+          "name": "Swahili",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "tr",
+          "name": "Turkish",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": false,
+        "cloneKind": "none",
+        "multiSpeaker": false,
+        "emotion": false,
+        "nonVerbal": false,
+        "streaming": false,
+        "phonemes": false,
+        "normalization": true,
+        "speed": true,
+        "seed": false,
+        "watermark": false,
+        "arabic": false,
+        "edit": false
+      },
+      "voices": {
+        "format": "kitten-voice-pack",
+        "note": "Built-in voice packs per language; the English voices also speak German, Spanish, Italian, Portuguese and Russian."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 2,
+        "recRamGb": 4,
+        "minVramGb": 0,
+        "recVramGb": 0,
+        "diskGb": 0.2
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "cpu",
+        "temperature": 0.3,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "multilingual",
+        "fast",
+        "cpu-friendly",
+        "commercial"
+      ],
+      "estimatedBytes": 150816031,
+      "files": [
+        {
+          "name": "config.json",
+          "size": 18475,
+          "sha256": "",
+          "gitSha1": "a2805144dd72f838c64ccb2bafb4449eb513ce41",
+          "required": true
+        },
+        {
+          "name": "g2p/cmu_misaki_us.json",
+          "size": 3418388,
+          "sha256": "",
+          "gitSha1": "d7e24d3f5bd6647a5c0598b33265fc898b5007b7",
+          "required": true
+        },
+        {
+          "name": "g2p/g2p_bart_en_us/config.json",
+          "size": 1257,
+          "sha256": "",
+          "gitSha1": "f6f03c4cb8deed1f2ff51ca861b83514854e324e",
+          "required": true
+        },
+        {
+          "name": "g2p/g2p_bart_en_us/generation_config.json",
+          "size": 191,
+          "sha256": "",
+          "gitSha1": "c0710cf2fbcc9bf0e8bf71de6b0a032b6ee2df6e",
+          "required": true
+        },
+        {
+          "name": "g2p/g2p_bart_en_us/model.safetensors",
+          "size": 3011692,
+          "sha256": "dc4a02e62d4fcb4bb4097ecf00db89b8e1a12a549a52ab6adfbba220b80a55c5",
+          "required": true
+        },
+        {
+          "name": "kitten_tts_2_mini.onnx",
+          "size": 82711386,
+          "sha256": "fa821c1cdd8f7fbfdbd5d1cae0a767673871d62696b85af7db059a9bd26b42d2",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "vocab.json",
+          "size": 1324,
+          "sha256": "",
+          "gitSha1": "64891dbb22d8636107190c981aafc87a893b9d76",
+          "required": true
+        },
+        {
+          "name": "voices_da.npz",
+          "size": 1567468,
+          "sha256": "a4d191e87175519bab110aed747ccdb48586455b9c4896aa74c2d269766d8eef",
+          "required": true
+        },
+        {
+          "name": "voices_de.npz",
+          "size": 6792294,
+          "sha256": "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d",
+          "required": true
+        },
+        {
+          "name": "voices_en.npz",
+          "size": 5747328,
+          "sha256": "5c18573d075f53f6f218c2056dfc84ad10e976e81e23d55e5a7a6adc6e9135a4",
+          "required": true
+        },
+        {
+          "name": "voices_es.npz",
+          "size": 6792300,
+          "sha256": "3de943ddab5eeced04a42c732d39152802df01fd94f194181a7bc5bd60d52c3b",
+          "required": true
+        },
+        {
+          "name": "voices_fi.npz",
+          "size": 2612426,
+          "sha256": "7764dec2e1e21cae23d623e9b9ccb5d15122f1fbbc582e40fbd57c53e3ce2c73",
+          "required": true
+        },
+        {
+          "name": "voices_fr.npz",
+          "size": 4179894,
+          "sha256": "df2f679a9b3b73b6b3cf14003a782804db1a22985f68f3912859598249dcd79e",
+          "required": true
+        },
+        {
+          "name": "voices_hi.npz",
+          "size": 2089954,
+          "sha256": "ce6d14445f10b16347daa9385f411d87f8cc73d989f5467c0fd975abdf906329",
+          "required": true
+        },
+        {
+          "name": "voices_it.npz",
+          "size": 6792298,
+          "sha256": "1c9d98962dd50e240450d5316a1ad80f32d67f9b2919c9419422359d1c4333d6",
+          "required": true
+        },
+        {
+          "name": "voices_ja.npz",
+          "size": 2612432,
+          "sha256": "17293773d30660c39120541586451aa66c0a8e8b58590e38381e22dc1bf6d271",
+          "required": true
+        },
+        {
+          "name": "voices_ko.npz",
+          "size": 1567476,
+          "sha256": "d3d5295000153ad90f7a321769cd4647b8db42612feaf6e3d6e765f1c35b9daf",
+          "required": true
+        },
+        {
+          "name": "voices_nl.npz",
+          "size": 2612428,
+          "sha256": "d1862bfe3554d1c47d22dc44ed943335ba695cbbe6d5324a129365fadf22238d",
+          "required": true
+        },
+        {
+          "name": "voices_pt.npz",
+          "size": 6792306,
+          "sha256": "83dc34bca3e2c454548d8d63cda7830aa22748cc1a0643fa5bdac445fe8f4f57",
+          "required": true
+        },
+        {
+          "name": "voices_ru.npz",
+          "size": 6792308,
+          "sha256": "f998f1fce7b19a0714c47b99aaaa06c8ab94be13e1dfb3acf8a6a6c2b97a05f2",
+          "required": true
+        },
+        {
+          "name": "voices_sv.npz",
+          "size": 1567468,
+          "sha256": "73c6b92a0be1c970bd0334b0099a57354057930c40911d17c6dfc0347c6b1cba",
+          "required": true
+        },
+        {
+          "name": "voices_sw.npz",
+          "size": 2089952,
+          "sha256": "809450b8dc88cae0e042ad935c1e5751b9a2448a2251c51f29285cc6d3f46e09",
+          "required": true
+        },
+        {
+          "name": "voices_tr.npz",
+          "size": 1044986,
+          "sha256": "d2af4c7636381c26ad3252002021cbacef130b401e45ed5d4ee079f901b61920",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "kitten-tts-2-mini-sidecar",
+        "reason": "Kitten 2 Mini runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "order": 19,
+      "downloadBytes": 150816031
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "cosyvoice3",
+      "name": "Fun-CosyVoice3 0.5B",
+      "shortName": "CosyVoice 3",
+      "family": "Alibaba (FunAudioLLM)",
+      "description": "A 0.5B model in nine languages plus Chinese dialects: cloning from a clip, cross-lingual speech, spoken instructions for emotion, speed and dialect, and breath and laughter tags.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · Python (CosyVoice source)",
+      "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+      "rating": 8,
+      "ratingNotes": "Mature, well-tested cloning model under Apache-2.0. Strongest in Chinese and English; no Arabic, and Japanese wants katakana input.",
+      "license": {
+        "id": "Apache-2.0",
+        "name": "Apache License 2.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "languages": [
+        {
+          "code": "zh",
+          "name": "Chinese",
+          "locale": "zh-CN",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "en",
+          "name": "English",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "locale": "fr-FR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "locale": "es-ES",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ja",
+          "name": "Japanese",
+          "locale": "ja-JP",
+          "quality": "medium",
+          "arabic": false
+        },
+        {
+          "code": "ko",
+          "name": "Korean",
+          "locale": "ko-KR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "it",
+          "name": "Italian",
+          "locale": "it-IT",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ru",
+          "name": "Russian",
+          "locale": "ru-RU",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "locale": "de-DE",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": true,
+        "cloneKind": "local",
+        "multiSpeaker": false,
+        "emotion": true,
+        "nonVerbal": true,
+        "streaming": false,
+        "phonemes": false,
+        "normalization": true,
+        "speed": true,
+        "seed": true,
+        "watermark": false,
+        "arabic": false,
+        "edit": false
+      },
+      "voices": {
+        "format": "cosyvoice-reference",
+        "note": "Clones from a reference clip; the synthetic narrator is the default."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 12,
+        "recRamGb": 16,
+        "minVramGb": 4,
+        "recVramGb": 8,
+        "diskGb": 5.5
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "auto",
+        "temperature": 0.7,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "local-runtime",
+        "clone",
+        "multilingual",
+        "commercial"
+      ],
+      "estimatedBytes": 5427029152,
+      "files": [
+        {
+          "name": "CosyVoice-BlankEN/config.json",
+          "size": 659,
+          "sha256": "",
+          "gitSha1": "463b055262b6c66c4629a74a4b300bfe2ed31d3c",
+          "required": true
+        },
+        {
+          "name": "CosyVoice-BlankEN/generation_config.json",
+          "size": 242,
+          "sha256": "",
+          "gitSha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+          "required": true
+        },
+        {
+          "name": "CosyVoice-BlankEN/merges.txt",
+          "size": 1402109,
+          "sha256": "",
+          "gitSha1": "90d3d82d027eadcc6a5e77c38eb82d43fc51b53b",
+          "required": true
+        },
+        {
+          "name": "CosyVoice-BlankEN/model.safetensors",
+          "size": 988097824,
+          "sha256": "130282af0dfa9fe5840737cc49a0d339d06075f83c5a315c3372c9a0740d0b96",
+          "required": true
+        },
+        {
+          "name": "CosyVoice-BlankEN/tokenizer_config.json",
+          "size": 1287,
+          "sha256": "",
+          "gitSha1": "ff55d7b9eb1384e5d4d7e75dc0f564c1a8833d6e",
+          "required": true
+        },
+        {
+          "name": "CosyVoice-BlankEN/vocab.json",
+          "size": 2776833,
+          "sha256": "",
+          "gitSha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+          "required": true
+        },
+        {
+          "name": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73",
+          "required": true
+        },
+        {
+          "name": "config.json",
+          "size": 2,
+          "sha256": "",
+          "gitSha1": "9e26dfeeb6e641a33dae4961196235bdb965b21b",
+          "required": true
+        },
+        {
+          "name": "configuration.json",
+          "size": 47,
+          "sha256": "",
+          "gitSha1": "5e812fae901c12933ac69ebf3eb79d0eb49bbab4",
+          "required": true
+        },
+        {
+          "name": "cosyvoice3.yaml",
+          "size": 6934,
+          "sha256": "",
+          "gitSha1": "2eda7e5007d99f6b17fbe7bd751cf54e3cde29ea",
+          "required": true
+        },
+        {
+          "name": "flow.pt",
+          "size": 1329116148,
+          "sha256": "a6fab32a7825e5b0bc855ddd948f8db9370b0a786fbc249caa4595e95b608e4b",
+          "required": true
+        },
+        {
+          "name": "hift.pt",
+          "size": 83202622,
+          "sha256": "b279d7641eb97ae55b3b540cfba4f953c26492a2df758328a89a4d007ab87a65",
+          "required": true
+        },
+        {
+          "name": "llm.pt",
+          "size": 2024669519,
+          "sha256": "69f43bd545131c30e98947fb360ea8b4dc9916d8e83dded7757c7ea4f5a24970",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "speech_tokenizer_v3.onnx",
+          "size": 969451503,
+          "sha256": "23236a74175dbdda47afc66dbadd5bcb41303c467a57c261cb8539ad9db9208d",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "cosyvoice3-sidecar",
+        "reason": "CosyVoice 3 runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "expression": {
+        "note": "An instruction directs emotion, speed, volume or a Chinese dialect. Breath and laughter tags go in the text. From the CosyVoice examples.",
+        "instruction": {
+          "label": "Instruction",
+          "placeholder": "Please speak very happily.",
+          "examples": [
+            "Please speak very happily.",
+            "Please say it in a very soft voice.",
+            "Please speak as fast as possible.",
+            "请用广东话表达。"
+          ],
+          "maxLength": 200
+        },
+        "tags": [
+          {
+            "token": "[breath]",
+            "label": "Breath",
+            "kind": "sound"
+          },
+          {
+            "token": "[laughter]",
+            "label": "Laughter",
+            "kind": "sound"
+          }
+        ]
+      },
+      "order": 20,
+      "downloadBytes": 5427029152
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "lfm3-audio",
+      "name": "LFM3-Audio-2B",
+      "shortName": "LFM3-Audio",
+      "family": "Liquid AI",
+      "description": "A 2B speech model in 18 languages, Arabic included, with a female and a male voice for each. Free commercial use only below USD 10 million of annual revenue.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · Python (Transformers)",
+      "repo": "LiquidAI/LFM3-Audio-2B",
+      "revision": "58b8831d765fdb2e68e67595b0ff638616c7f8ce",
+      "rating": 7,
+      "ratingNotes": "Broad language coverage including Arabic and Hebrew. Two voices per language and no cloning in this release; the license has a revenue cap.",
+      "license": {
+        "id": "LFM-Open-1.0",
+        "name": "LFM Open License v1.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/main/LICENSE",
+        "conditions": {
+          "revenueCapUsd": 10000000
+        }
+      },
+      "languages": [
+        {
+          "code": "en",
+          "name": "English (US)",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "en-GB",
+          "name": "English (UK)",
+          "locale": "en-GB",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ar",
+          "name": "Arabic",
+          "locale": "ar-SA",
+          "quality": "medium",
+          "arabic": true,
+          "varieties": [
+            {
+              "code": "arb",
+              "name": "Modern Standard Arabic"
+            }
+          ],
+          "defaultVariety": "arb"
+        },
+        {
+          "code": "da",
+          "name": "Danish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "el",
+          "name": "Greek",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fi",
+          "name": "Finnish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "he",
+          "name": "Hebrew",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "it",
+          "name": "Italian",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ja",
+          "name": "Japanese",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "ko",
+          "name": "Korean",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "nl",
+          "name": "Dutch",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pl",
+          "name": "Polish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pt",
+          "name": "Portuguese",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "sv",
+          "name": "Swedish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "tr",
+          "name": "Turkish",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "zh",
+          "name": "Chinese",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": false,
+        "cloneKind": "none",
+        "multiSpeaker": false,
+        "emotion": false,
+        "nonVerbal": false,
+        "streaming": false,
+        "phonemes": false,
+        "normalization": false,
+        "speed": false,
+        "seed": true,
+        "watermark": false,
+        "arabic": true,
+        "edit": false
+      },
+      "voices": {
+        "format": "lfm3-voice",
+        "note": "A female and a male voice, in every language."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 12,
+        "recRamGb": 16,
+        "minVramGb": 6,
+        "recVramGb": 8,
+        "diskGb": 4.2
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "auto",
+        "temperature": 1,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "local-runtime",
+        "multilingual",
+        "arabic",
+        "commercial"
+      ],
+      "estimatedBytes": 4170027447,
+      "files": [
+        {
+          "name": "LICENSE",
+          "size": 10574,
+          "sha256": "",
+          "gitSha1": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+          "required": true
+        },
+        {
+          "name": "audio_tokenizer/config.json",
+          "size": 801,
+          "sha256": "",
+          "gitSha1": "691025073d47c8e5de98b690c4c60e812eda14d0",
+          "required": true
+        },
+        {
+          "name": "audio_tokenizer/model.safetensors",
+          "size": 147143540,
+          "sha256": "45984a872fdcf0b94cd0ec68822bbf26f0c6fcb580cfaba0f7fa3ee60355137f",
+          "required": true
+        },
+        {
+          "name": "chat_template.jinja",
+          "size": 9328,
+          "sha256": "",
+          "gitSha1": "79806ec0046e91f9f2a7b6757d0c926bbc5c6dd0",
+          "required": true
+        },
+        {
+          "name": "config.json",
+          "size": 6243,
+          "sha256": "",
+          "gitSha1": "22b9c3aaff94eed8b487495fe0b8bb92945f8ffd",
+          "required": true
+        },
+        {
+          "name": "configuration_lfm3.py",
+          "size": 6113,
+          "sha256": "",
+          "gitSha1": "a3cc0e726e8f4656f8468df5c8445f26e6dc8464",
+          "required": true
+        },
+        {
+          "name": "configuration_lfm3_audio.py",
+          "size": 12973,
+          "sha256": "",
+          "gitSha1": "2fae5add80420eb6bc84ec1d3f2f032668920ad7",
+          "required": true
+        },
+        {
+          "name": "configuration_liquid_codec.py",
+          "size": 5401,
+          "sha256": "",
+          "gitSha1": "30409c65b5713d70745a9dd8062bb8ca6bd0fde1",
+          "required": true
+        },
+        {
+          "name": "feature_extraction_lfm3_audio.py",
+          "size": 13394,
+          "sha256": "",
+          "gitSha1": "9073a5327a2d70767fa2778267e7092c1eaa4969",
+          "required": true
+        },
+        {
+          "name": "generation_config.json",
+          "size": 382,
+          "sha256": "",
+          "gitSha1": "74d095d2e6f1914d54ab47fbd152124a1f54fd35",
+          "required": true
+        },
+        {
+          "name": "lfm3_conv.py",
+          "size": 8532,
+          "sha256": "",
+          "gitSha1": "a1b67afdb605452f5a99751862863d5460a1fa69",
+          "required": true
+        },
+        {
+          "name": "model.safetensors",
+          "size": 4004729320,
+          "sha256": "9abe5e402f163296e0988f94ad67f65dab61c723e260fea9374109b3775e28f7",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "modeling_lfm3.py",
+          "size": 42359,
+          "sha256": "",
+          "gitSha1": "0ccffc7ed179c2e3aaa19ab93bba735abb1d124d",
+          "required": true
+        },
+        {
+          "name": "modeling_lfm3_audio.py",
+          "size": 91241,
+          "sha256": "",
+          "gitSha1": "3d6e3410726ae2a26b519c94bffb695f28404dcc",
+          "required": true
+        },
+        {
+          "name": "modeling_liquid_codec.py",
+          "size": 17884,
+          "sha256": "",
+          "gitSha1": "2c77c3b953faae96073176fa0243dc17d7ac644d",
+          "required": true
+        },
+        {
+          "name": "preprocessor_config.json",
+          "size": 466,
+          "sha256": "",
+          "gitSha1": "50b5a88b34970aa94c75628bc0079103ada9c90b",
+          "required": true
+        },
+        {
+          "name": "processing_lfm3_audio.py",
+          "size": 18723,
+          "sha256": "",
+          "gitSha1": "138d1b2573ab90dd29879156701cdde9e4f52ab5",
+          "required": true
+        },
+        {
+          "name": "processor_config.json",
+          "size": 773,
+          "sha256": "",
+          "gitSha1": "5478f2b1bb2283f348b555ab0483e414af6ffa87",
+          "required": true
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size": 92,
+          "sha256": "",
+          "gitSha1": "5d871daaacbf26aaa9cb47c2935f30e797ee35a7",
+          "required": true
+        },
+        {
+          "name": "tokenizer.json",
+          "size": 17908634,
+          "sha256": "41927bd314d17d7d7fadb44e10cd0919f7b71528d7741596d8cbd15c6945ec44",
+          "required": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size": 674,
+          "sha256": "",
+          "gitSha1": "a44ee8c5a658a4f7d04bc5605a52840a5e471acb",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "lfm3-audio-sidecar",
+        "reason": "LFM3-Audio runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "order": 21,
+      "downloadBytes": 4170027447
+    },
+    {
+      "ratingEvidence": "https://artificialanalysis.ai/text-to-speech",
+      "ratingRubric": "Editorial 1–10 score: 40% naturalness and prosody, 25% cloning and expression, 20% language coverage, 15% efficiency. The score is a planning aid, not a benchmark.",
+      "id": "pocket-tts",
+      "name": "Pocket TTS",
+      "shortName": "Pocket TTS",
+      "family": "Kyutai",
+      "description": "A 100M model built for the CPU: six languages, 28 catalog voices and cloning from a clip, faster than real time without a GPU.",
+      "runtime": "sidecar",
+      "runtimeLabel": "Local sidecar · Python (CPU)",
+      "repo": "kyutai/pocket-tts",
+      "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+      "rating": 7,
+      "ratingNotes": "The best CPU model that clones a voice. CC BY 4.0 weights need a credit; the voice-cloning repository is gated.",
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0",
+        "commercial": true,
+        "restricted": false,
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "conditions": {
+          "attribution": "Speech generated with Kyutai Pocket TTS (CC BY 4.0)."
+        }
+      },
+      "languages": [
+        {
+          "code": "en",
+          "name": "English",
+          "locale": "en-US",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "fr",
+          "name": "French",
+          "locale": "fr-FR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "de",
+          "name": "German",
+          "locale": "de-DE",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "pt",
+          "name": "Portuguese",
+          "locale": "pt-BR",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "it",
+          "name": "Italian",
+          "locale": "it-IT",
+          "quality": "high",
+          "arabic": false
+        },
+        {
+          "code": "es",
+          "name": "Spanish",
+          "locale": "es-ES",
+          "quality": "high",
+          "arabic": false
+        }
+      ],
+      "capabilities": {
+        "voiceImport": false,
+        "voiceClone": true,
+        "cloneKind": "local",
+        "multiSpeaker": false,
+        "emotion": false,
+        "nonVerbal": false,
+        "streaming": true,
+        "phonemes": false,
+        "normalization": false,
+        "speed": false,
+        "seed": true,
+        "watermark": false,
+        "arabic": false,
+        "edit": false
+      },
+      "voices": {
+        "format": "pocket-voice",
+        "note": "28 catalog voices (each keeps its dataset license, listed in kyutai/tts-voices) plus local reference clones."
+      },
+      "hardware": {
+        "backend": "sidecar",
+        "minRamGb": 2,
+        "recRamGb": 4,
+        "minVramGb": 0,
+        "recVramGb": 0,
+        "diskGb": 2.4
+      },
+      "defaults": {
+        "quality": "f32",
+        "device": "cpu",
+        "temperature": 0.3,
+        "seed": "4242424242424242",
+        "language": "en",
+        "rewrites": "default",
+        "threads": "auto"
+      },
+      "tags": [
+        "clone",
+        "multilingual",
+        "cpu-friendly",
+        "commercial"
+      ],
+      "estimatedBytes": 2306040374,
+      "files": [
+        {
+          "name": "languages/english/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "474fd7758c573aee8d70cb4c4eddf987cdb94171",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "4f74e99b103e9474a7f9d70b036c4416c83c6ba6",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "09cea2b33e2685ee5a2e7d8b07db2129325af379",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "0806fdb4e6e1dacea02f14de2f21549a4ba9e373",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "5646a61e1d303252631ce93ba49dfaa233c413a0",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "212f6da8cc16f28fbebee9932a34553e16259439",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "7aca79bd970bcc1fe125797f52deee57c2c96d01",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "87d1b23b6871c74a1090e27241e20e9d760c5ea0",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "657109ae00f6c25a905bb2f242537fa6fa776da1",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "a9c054009f2134f2697b85c02b1aa50f7e87eed4",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "da16e2d3a1deb5d3ccf742d2d601ab3f7f81bd49",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "b0772a787e2adecf96cadcf96655c9b4ec3a2b15",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "9b6cc642708e2b4b9f4784c666ee2b11aed97a1d",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "5500ad0ff4025f27dfe0836ca5defa16a230422c",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "f04c134ed1e35924973bf92c5168f2f7b91efb4d",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "113f1837092ef37b5b105b97d53f27c74b72b00c",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "651892b1e2a2550212f106941bee68fbc5acf54c",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "5b8d2e53ca493fbff76fe82d943667e1913b13ba",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "b6f898234091c25a7d56ed99e560253e5bedb96e",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "1f4a219fd24527801a55c8cfceacb07b6f605e50",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "45a4f799b873011a6641cbc32ad948024735fba9",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "4aa31779383602f4528040b758dc0fa546751a94",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "0d3d3d9c2524c1247e1930b24544fc976e7951db",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "12e9ec77391cca9cfa7255c93a52e3bca592015c",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "02180bc41245aa3b71c33fc351c333546bb4e9b9",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "c7a092272e707a8c73bfe8fc772fba757f9d01e7",
+          "required": true
+        },
+        {
+          "name": "languages/english/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "33d420fbfcf98b58f9e9950862e4f758e82b366c",
+          "required": true
+        },
+        {
+          "name": "languages/english/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "d7267b161b5a8c2d35f0e585d238e000df899deb",
+          "required": true,
+          "quality": "f32"
+        },
+        {
+          "name": "languages/english/tokenizer.json",
+          "size": 245020,
+          "sha256": "",
+          "gitSha1": "fe3e7fe6185e4a3bc218fa8f5ed993ecb098201c",
+          "required": true
+        },
+        {
+          "name": "languages/english/tokenizer.model",
+          "size": 59339,
+          "sha256": "",
+          "lfsPointerSha1": "1820a7cbb15efc6a33dd365113c07e3df9d28d80",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "31a44cbcf0b1b5effb2bb004a65dc540436065d9",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "be84a1ba9e70bdd25a6b8c2430e91ca0d392bb4d",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "6bac5d2e5cff386afe5645360ba7b6318a493949",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "a83fe10e6de75aac1b72a208a860262e13e00e0a",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "16ea1b3173f294fcd0ea79b4500264578dd36dff",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "55c1835b7b1e7200d9c4013b88d2169d42e28400",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "516f4de29c12c523812b080e7238d3157923cd81",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "db83246179a7f05014bf0ddf206870dfd1383f90",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "f86e0d1edf115e8b82f9a9193fbe8c54fdcbd50f",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "c47c17233dd82b83840181ec47837b65d02a9276",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "777b6e1e26c56b5aba9b67f890c7e6d611bce76a",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "2440f4d3c0ebcf775471db3f243cc768580a7acf",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "d4c3d06a11106dc1a7ae96a3b710f20fc4e24055",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "d1143fd22687d513167562a99deffba11451a8ff",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "f2eafbaa0238e53b345c27b16afb41eb60691cec",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "35b9a318d8a652c8b098f0406b26fd5c637a4cc6",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "c81ee246afa96026ea8654cda8657c996fbfe212",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "bdb3dd46505b7499459e75e8dccd92b59b020716",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "807cbd800bd453159454620846ef5d42ff28d0ab",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "a2dfbb212238d9ea3d9a41cefe8acf6bd9137104",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "6bba8fadde316b1e8e99e672df4b9c8afb632aa9",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "f5d463d9b1e979d46bb30c18c633c09a086f7f07",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "2d9ec5c67af346a2f94c15ec4b77ab47421c0656",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "0abf9ef783aafcf4d0baddc7a69cb01580776dc6",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "510b2df6075c03c8f86d16c80497e31cd1ce7f99",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "b7d11c4f747fad8630980f9efdd8a2e0d227ba6a",
+          "required": true
+        },
+        {
+          "name": "languages/french/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "090df59f99e40bd7e0e9314f53e092b9d7939019",
+          "required": true
+        },
+        {
+          "name": "languages/french/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "4c61503f5fa540230ab39ca575e1b008da2a0a50",
+          "required": true
+        },
+        {
+          "name": "languages/french/tokenizer.json",
+          "size": 246403,
+          "sha256": "",
+          "gitSha1": "1b1771e8304a781fef547c86026ad2528cd9ba30",
+          "required": true
+        },
+        {
+          "name": "languages/french/tokenizer.model",
+          "size": 60690,
+          "sha256": "",
+          "lfsPointerSha1": "1a66586fb157c4efaddad874ea02614717ee314a",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "279745d3d0b3172c55a2f0b225e66ca7c15a22c7",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "fc8dda4711e55a56e62a34356c632bba424f9c93",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "5c74884e7014d2560bc4d3d094d3da0ac95d8b46",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "13097c930e3ee71773145e59505af37d6d80ff1a",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "4533da18d0d9a30eed5bbd531e46fdb3731bf094",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "391d13ee63e8dd7691a2cafba724458990f0c79e",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "6ab19ac1378d6eafab464e9cac3eb1e1d8b6cc5a",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "00f3890876589e1eebe62c2859d69fbf3fa8333c",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "fe4712f155aa1effcf3748b6d1547f7883e8c57c",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "c40dfccfd5454ac1db2ca6351aee737cbc548c41",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "66f54104a23f5187999faab3452b56c7b188c027",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "a9433676d612f2fa91a45a697ddd1bfdab861b89",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "cd84ec369b703f24404e548f90b335c3033c0289",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "98b33febef4818fbb50d3e4c9e16a4e86e81b3b5",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "7b55f5a476f12311ca0abd06dbabedba2113c22d",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "6e93460b5fc462d4f612c193c7cfeceaf1c78c1a",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "0b0f683ed17bbe0a041332ee57098ced1d619669",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "69f97d14352d7497e722b65e409a4050d48fb0c6",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "27820a0be9cdc8d0cc399817ea11f4d5d80cd328",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "9096799de34c65d802570dfea1498397e669b462",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "05204e5d9e58107b6be89aa2d09b3145c49bdd03",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "4da4901e05e4aae9c96115733e9cc0a0cc6cac19",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "630f5a0a2165815c929aab4ccdf83f1c4150cffa",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "8d299e045ebae8101ba25e32dfd8209bfd1b2583",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "a4561b68289f9bbe4f75ab5562d5a1b8697fdaf8",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "d29baab80c8974e79a97bc2d4be7d24b0d4b8583",
+          "required": true
+        },
+        {
+          "name": "languages/german/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "5b5ef41e9fc9bf44c7372b2d1c0b83f5bd6fff58",
+          "required": true
+        },
+        {
+          "name": "languages/german/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "3f30a2ce6251b1e61a2d5f93656501ebe7f58a6b",
+          "required": true
+        },
+        {
+          "name": "languages/german/tokenizer.json",
+          "size": 245966,
+          "sha256": "",
+          "gitSha1": "301669c38c68dbde14598f126b748cc201e980be",
+          "required": true
+        },
+        {
+          "name": "languages/german/tokenizer.model",
+          "size": 60347,
+          "sha256": "",
+          "lfsPointerSha1": "4e89e9c2fa5c34b23eeabf1622ebe1bf50bce2d4",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "f74dbaf3d00fbcf2f5d384570d92522113daf4f5",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "c13b3580d043af45732f8323519ca14f0105fedb",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "fd260caaf970dd1b2edf52211b0a3213967ba9c0",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "5a6bfc1a424672899d13efb79073693b0e4ba4eb",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "241a44427a6286e3c7391e60ae37fc41ff0dbf23",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "c93f245755fa95761190d981bb62c2ddf5e15fcb",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "5f23e8d832caad56f53cc8f42f1d5c15d438ea0c",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "8058456fd4aee3e05c7a83a52fe029902f9cf67d",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "9573dea223f240ec10f6e318cfa4e2b12dfd8262",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "6ac62453d97883adab01ddf88f3a3dc39b857743",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "31a1d1f552dbf197283db8a63f2bfc9e43445918",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "0189223782f226c06b846d8836f3687d0a9ab390",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "04f24b1ac4b36ef3b3f79cbb6f1057ea670642e8",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "a3460d74f5e184778942073df912a77d67a48125",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "60806b44b9a669c609299d80cc7ec1fb21e589cd",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "18ceb50e885a7100ddc384adc240d0f15d6a6d44",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "57d33711c9e9a1d30aa1be8e6b0d40895d16ba71",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "5a4569e1d5ae8bf72dd3f9ef08fa7ebd78b3ac28",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "e599cc4eae554c2e49a6362afda672338938e9e8",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "a3b4a38cdd60b65bdd4f9ddd1cb87d3e176da9b9",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "37986de97ffc0ba0868234b9e6fc0428a8ce6a95",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "90ad15cfd3529f1aa27cb4b7cfbcba7de46ab600",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "239fb53d4cc353c36f710d83d8a29b34ae5e8548",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "bfe77a40f2f3c2eaf3daff569cb02e756cbfcb4c",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "017450948d76a8516db77ca879822f225cc8ab06",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "1fd639d805da2d7e2d0e4b5c3e898541c8c8fa61",
+          "required": true
+        },
+        {
+          "name": "languages/italian/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "b097e6fd14b48e8db776d8e299b5507304c7f8a1",
+          "required": true
+        },
+        {
+          "name": "languages/italian/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "4d66c1d84dcd4a8e7490b88cee38de4df0da4a31",
+          "required": true
+        },
+        {
+          "name": "languages/italian/tokenizer.json",
+          "size": 246586,
+          "sha256": "",
+          "gitSha1": "9f131c421f0d3fea1d364bf06fa099e88f0b9b2b",
+          "required": true
+        },
+        {
+          "name": "languages/italian/tokenizer.model",
+          "size": 60905,
+          "sha256": "",
+          "lfsPointerSha1": "178b28da15ea7eb5e59a08ce46aff5e311b5002f",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "0df98725599c5895d2258696403b2a1599e7eb48",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "383dad21b7631b636e03f3c80df01cad97562ccd",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "c3126e03c82ebbbdda74046e3961652e56686fae",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "dbf04760867897f7eda1f50a30355c5ec6422b50",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "79dc86ff96b4ea99dcee95d05bfc1387318c0de2",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "f4a51f424f486ddba202a68af0687fffa2ecad0e",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "6bef2b61f8d760649f188f847a200343d51e5c8c",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "c9b383d8dcf04d0d392bd56a511c4a0d1a2bcf1c",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "d5a706f072c7f5318bfc3883ed44535709922c2f",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "ee93d683e64baaa3024e411f3b919d0cda481ce3",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "c6d4ef246639c9b276f5f60ae47ac54e07e9a2f1",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "356f4fef2d1c056d62a78c54f4aa461f1d313c1d",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "0d62632452d22d0a8d541ed7d1cbf6d558b42b3a",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "d36e34e028c599568ee77eaf5fd7ed653d69f139",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "a6d1fcda34a3ccbd2fcefde30df5345669ecd607",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "2588737afdfb5a6a3b9f05952d8e32243d35d06d",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "57cade7344be286378edc3b6f549e9102a1f8fa2",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "2c4cfdd64a4bfb11a0b563d29046c0c7f2a6c4be",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "f07b8a945aa213baa3c5f6cbe807151a404321ec",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "51edbb4f32f83e077303a49db754d5e087e5c371",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "1e0d5672afc58010d176f4c1e0e90a77396c5c0b",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "34ee13fabf83ddab5a6a23c72b51d846964cbde1",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "b9a666f467f740eb5e4a6ca6b91e5e3c96cf2d39",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "8298eabc439fe3dfdb869e41bc852506a204c4dc",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "cf352171072694330fb46e6cc8582dee475d4b3d",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "5f43ba73f07bfcdb42de11a34b2edec8b3fc45c0",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "9a9e36672ae1d9018f7e52e8c166f7564f6365e4",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "019fccde21f1ee4c55c3e69c2a2c23413ee23dd2",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/tokenizer.json",
+          "size": 247014,
+          "sha256": "",
+          "gitSha1": "7c07317c6c617d98bfc412473a9b357f83717d76",
+          "required": true
+        },
+        {
+          "name": "languages/portuguese/tokenizer.model",
+          "size": 61351,
+          "sha256": "",
+          "lfsPointerSha1": "b8bb09dfb3382782bd6bbc85d85977a5f89a3242",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/alba.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "9cb258f5a27892b467f6790ad572e44180716c46",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/anna.safetensors",
+          "size": 7620408,
+          "sha256": "",
+          "lfsPointerSha1": "41138d862c475ffee3eb06237d57174e0eaee55b",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/azelma.safetensors",
+          "size": 7178040,
+          "sha256": "",
+          "lfsPointerSha1": "d5e6e0ad84d91aced43aac2984aa3550d25bfd27",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/bill_boerst.safetensors",
+          "size": 6539064,
+          "sha256": "",
+          "lfsPointerSha1": "14c7cb12ac2fd7e25e527dfb9f2ab85ccd10a25c",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/caro_davy.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "ef2cbe9e66437f27169a17645a58dde69dc63c7a",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/charles.safetensors",
+          "size": 6195000,
+          "sha256": "",
+          "lfsPointerSha1": "72fa68faf5dc5be3f6c38b3631a44357df10b1e6",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/cosette.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "2eb98bb421300ca40f549027814070b8e1561595",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/daan.safetensors",
+          "size": 3884848,
+          "sha256": "",
+          "lfsPointerSha1": "abaf6d37c2a6ba2bcb50d0cfd9496d46f97b4d97",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/eponine.safetensors",
+          "size": 6932280,
+          "sha256": "",
+          "lfsPointerSha1": "2ad53fb666e48b8ef75c71fa73ca22db95c32881",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/estelle.safetensors",
+          "size": 7571256,
+          "sha256": "",
+          "lfsPointerSha1": "8bc49a8d7a56e563e6434c4d28becaf2782b7ccc",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/eve.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "b3698901ebd877fb76749956c6271c394628e139",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/fantine.safetensors",
+          "size": 6440760,
+          "sha256": "",
+          "lfsPointerSha1": "0274284959f38fe990663590a22995fb60a49fa8",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/george.safetensors",
+          "size": 5900088,
+          "sha256": "",
+          "lfsPointerSha1": "417158082a373b11b29c1b64a738f3a90879a198",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/giovanni.safetensors",
+          "size": 4130608,
+          "sha256": "",
+          "lfsPointerSha1": "3520ce48519718488c716a783da04e7211c77cc8",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/jane.safetensors",
+          "size": 7325496,
+          "sha256": "",
+          "lfsPointerSha1": "18e6a44b45c73f66f0930a689beaa220ed507dcb",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/javert.safetensors",
+          "size": 6145848,
+          "sha256": "",
+          "lfsPointerSha1": "9b7e5f6bdec56b4d7b85bea91683929c55a9d3d3",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/jean.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "2ec92f1cb47e2e637b1db10569173c1e7da6b8e2",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/juergen.safetensors",
+          "size": 6096696,
+          "sha256": "",
+          "lfsPointerSha1": "2a55f2c84f344621e70cf4cff531e8c38ab1de87",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/lola.safetensors",
+          "size": 5457720,
+          "sha256": "",
+          "lfsPointerSha1": "90b51b939c5ea27847574627ad5a37c1763ce70c",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/marius.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "ad0ce962537dc1e7296f0e39091816f2703c9da9",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/mary.safetensors",
+          "size": 5949240,
+          "sha256": "",
+          "lfsPointerSha1": "a86d52feff626259f5a15c087461841e503a2f86",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/michael.safetensors",
+          "size": 7128888,
+          "sha256": "",
+          "lfsPointerSha1": "98369b68558c9af75e779185df89e0e62458b3a4",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/paul.safetensors",
+          "size": 6833976,
+          "sha256": "",
+          "lfsPointerSha1": "07f81d3b6d012e2cb5b20ac893184b6257454407",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/peter_yearsley.safetensors",
+          "size": 3639088,
+          "sha256": "",
+          "lfsPointerSha1": "f59aa01ec69d90112c2f62d4365ee2a6bc07f471",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/rafael.safetensors",
+          "size": 6244152,
+          "sha256": "",
+          "lfsPointerSha1": "6630194a249df1a6a3976a4a5e1a97ebea75ed92",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/stuart_bell.safetensors",
+          "size": 5064504,
+          "sha256": "",
+          "lfsPointerSha1": "297fe2527ad5f6f27be2142552146cf9663f3a63",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/embeddings/vera.safetensors",
+          "size": 6686520,
+          "sha256": "",
+          "lfsPointerSha1": "bb8b692e146f8ee0818ca73771a5166789d19ec8",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/model.safetensors",
+          "size": 219029196,
+          "sha256": "",
+          "lfsPointerSha1": "414da7210d576d3118d8eeeecd05ae91d61bd573",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/tokenizer.json",
+          "size": 246610,
+          "sha256": "",
+          "gitSha1": "3688d1dc50e27ea062c46d0472b1ba82fdbcb7c2",
+          "required": true
+        },
+        {
+          "name": "languages/spanish/tokenizer.model",
+          "size": 61063,
+          "sha256": "",
+          "lfsPointerSha1": "a26b4e287971a4b79dd001d7f91cce900dd3b288",
+          "required": true
+        }
+      ],
+      "filesVerified": true,
+      "gated": true,
+      "runtimePack": {
+        "available": false,
+        "packId": "pocket-tts-sidecar",
+        "reason": "Pocket TTS runs in its own Python environment, which is built on this computer when you install the model."
+      },
+      "order": 22,
+      "downloadBytes": 2306040374
     }
   ]
 }

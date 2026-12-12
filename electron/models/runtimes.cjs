@@ -49,9 +49,12 @@ function uvCacheDir(runtimesDir) {
 }
 
 function startScript(pack, platform = process.platform) {
-  const sources = (pack.build.sources || []).map((source) => source.name);
+  // A source whose package lives below the archive root (`subdir`, such as `src`) puts that folder on sys.path.
+  const sources = (pack.build.sources || []).map((source) =>
+    [source.name, ...String(source.subdir || '').split('/').filter(Boolean)].map((part) => JSON.stringify(part)).join(', '),
+  );
   const shims = (pack.build.shims || []).length ? ['shims'] : [];
-  const extra = [...sources.map((name) => `os.path.join(HERE, "src", ${JSON.stringify(name)})`), ...shims.map((name) => `os.path.join(HERE, "app", ${JSON.stringify(name)})`)];
+  const extra = [...sources.map((parts) => `os.path.join(HERE, "src", ${parts})`), ...shims.map((name) => `os.path.join(HERE, "app", ${JSON.stringify(name)})`)];
   // Windows only: the Visual C++ runtime ships inside the environment (msvc-runtime),
   // so machines without the system redistributable can still load ONNX Runtime and PyTorch.
   const dllSetup =
@@ -618,7 +621,8 @@ function createRuntimeManager({
     if (!torch) return 'none';
     // macOS wheels come from PyPI as-is (Metal/MPS or CPU); there are no +cpu/+cuXXX builds.
     if (process.platform === 'darwin') return 'default';
-    if (process.env.VOXARIUM_TORCH_VARIANT === 'cpu') return 'cpu';
+    // CPU-only recipes (`cuda: null`) never download the multi-gigabyte CUDA build.
+    if (!torch.cuda || process.env.VOXARIUM_TORCH_VARIANT === 'cpu') return 'cpu';
     if (nvidiaCache == null) nvidiaCache = await probeNvidia().catch(() => []);
     const driver = Math.max(0, ...nvidiaCache.map((gpu) => Number.parseInt(gpu.driver, 10) || 0));
     if (!nvidiaCache.length) return 'cpu';
