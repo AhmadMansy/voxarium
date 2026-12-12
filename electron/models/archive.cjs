@@ -198,6 +198,12 @@ function findEndOfCentralDirectory(buffer) {
 }
 
 async function copyRange(filePath, start, length, target, { inflate = false } = {}) {
+  // An empty entry (such as an empty __init__.py) has no bytes to read: a read stream
+  // would get end < start and throw, so write the empty file directly.
+  if (length === 0) {
+    await fsp.writeFile(target, Buffer.alloc(0));
+    return;
+  }
   const source = fs.createReadStream(filePath, { start, end: start + length - 1 });
   const output = fs.createWriteStream(target);
   if (inflate) await pipeline(source, zlib.createInflateRaw(), output);

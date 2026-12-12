@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Chatterbox Multilingual (Resemble AI). Outputs carry the Perth watermark."""
+"""Chatterbox Multilingual V3 (Resemble AI). Outputs carry the Perth watermark.
+
+The pinned GitHub source (on sys.path ahead of chatterbox-tts 0.1.7) adds the V3 T3 checkpoint.
+"""
 
 
 def check():
@@ -14,8 +17,8 @@ class Chatterbox:
 
         self.ctx = ctx
         self.device_label = ctx.device
-        ctx.set_stage("Loading Chatterbox (voice encoder, T3, S3Gen)")
-        self.tts = ChatterboxMultilingualTTS.from_local(ctx.model_dir, ctx.device)
+        ctx.set_stage("Loading Chatterbox V3 (voice encoder, T3, S3Gen)")
+        self.tts = ChatterboxMultilingualTTS.from_local(ctx.model_dir, ctx.device, t3_model="v3")
         self.languages = set(SUPPORTED_LANGUAGES)
         self.conds = {"default": self.tts.conds}
 
