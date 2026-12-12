@@ -47,6 +47,46 @@ function buildTarGz(entries) {
   return zlib.gzipSync(Buffer.concat(chunks));
 }
 
+/** A minimal ZIP writer (stored or deflated entries) for extractor tests. */
+function buildZip(entries) {
+  const locals = [];
+  const central = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const name = Buffer.from(entry.name, 'utf8');
+    const raw = Buffer.from(entry.data || '');
+    const method = entry.deflate ? 8 : 0;
+    const body = entry.deflate ? zlib.deflateRawSync(raw) : raw;
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(method, 8);
+    local.writeUInt32LE(body.length, 18);
+    local.writeUInt32LE(raw.length, 22);
+    local.writeUInt16LE(name.length, 26);
+    const header = Buffer.alloc(46);
+    header.writeUInt32LE(0x02014b50, 0);
+    header.writeUInt16LE(20, 4);
+    header.writeUInt16LE(20, 6);
+    header.writeUInt16LE(method, 10);
+    header.writeUInt32LE(body.length, 20);
+    header.writeUInt32LE(raw.length, 24);
+    header.writeUInt16LE(name.length, 28);
+    header.writeUInt32LE(offset, 42);
+    locals.push(local, name, body);
+    central.push(header, name);
+    offset += local.length + name.length + body.length;
+  }
+  const directory = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(directory.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, directory, end]);
+}
+
 /** Unit checks for the model layer. Vite's SSR loader is used so TypeScript,
  * extensionless imports and JSON manifests resolve exactly as they do in the app
  * without adding a second test runtime to the project.
@@ -664,6 +704,27 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
     assert.doesNotMatch(linux, /add_dll_directory|Scripts/);
     assert.match(linux, /from voxarium_sidecar import main/);
     assert.match(linux, /main\("kokoro"\)/);
+  });
+
+  await test('zip extraction writes empty, stored and deflated files', async () => {
+    // Source archives from GitHub contain empty files (an empty __init__.py); they must not break extraction.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'voxarium-zip-'));
+    try {
+      const file = path.join(dir, 'source.zip');
+      fs.writeFileSync(file, buildZip([
+        { name: 'repo/' },
+        { name: 'repo/pkg/__init__.py', data: '' },
+        { name: 'repo/pkg/stored.py', data: 'VALUE = 1\n' },
+        { name: 'repo/pkg/deflated.py', data: 'print("hello")\n'.repeat(20), deflate: true },
+      ]));
+      const out = path.join(dir, 'out');
+      assert.equal(await extractArchive(file, out), 'zip');
+      assert.equal(fs.readFileSync(path.join(out, 'repo/pkg/__init__.py'), 'utf8'), '');
+      assert.equal(fs.readFileSync(path.join(out, 'repo/pkg/stored.py'), 'utf8'), 'VALUE = 1\n');
+      assert.equal(fs.readFileSync(path.join(out, 'repo/pkg/deflated.py'), 'utf8'), 'print("hello")\n'.repeat(20));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   await test('tar.gz extraction keeps executable bits and safe links on POSIX, and rejects unsafe links', async () => {

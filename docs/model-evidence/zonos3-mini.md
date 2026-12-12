@@ -11,3 +11,4 @@
 | First start | Nothing fetched: codec decoder, speaker encoder, tokenizer and 27 voices are in the checkpoint. |
 | Voices | 27 release voices in 11 languages (each speaks every language); cloning from a clip through the 192-d speaker embedding. 44.1 kHz output. |
 | Hardware | 800M total / ~100M active parameters; LM in bfloat16 on GPU, float32 on CPU. Target: 3 GB VRAM, 8 GB RAM. |
+| Smoke test | **Passed** on Windows 11 x64 (RTX A2000 Laptop, 4 GB), 12 Dec 2026: `scripts/smoke-sidecar.mjs` built the CUDA environment, verified 14 files, then first start and test synthesis: 2.13 s of audio in 2.2 s (peak 0.26, RMS 0.033). |
