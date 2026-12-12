@@ -11,3 +11,4 @@
 | First start | Nothing fetched: the codec weights are in `audio_tokenizer/`. |
 | Voices | TTS prompt "Perform TTS in <language> using a <female/male> voice": two voices per language. No cloning in the documented TTS path. ASR, voice chat and tool calling are not used. |
 | Hardware | 2B; bfloat16 on GPU (target 6 GB VRAM), float32 on CPU (12 GB RAM). |
+| Smoke test | **Passed** on Windows 11 x64 (RTX A2000 Laptop, 4 GB), 12 Dec 2026: `scripts/smoke-sidecar.mjs` built the CUDA environment, verified 21 files, then first start and test synthesis: 2.4 s of audio in 8.5 s (peak 0.52, RMS 0.071). The GPU has 4 GB, below the 6 GB target, so the adapter placed the model on the CPU (float32); that explains the slower generation. |
