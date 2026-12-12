@@ -187,6 +187,23 @@ function isInside(parent, child) {
   return !relative.startsWith('..') && !path.isAbsolute(relative);
 }
 
+/** Copies Voxarium's sidecar server, the pack's adapter, shims and assets into an environment
+ * and writes its start script. Used by the build and before every start. */
+function syncAppFiles(pack, tree) {
+  const build = pack.build;
+  const appSource = sidecarAppDir();
+  const app = path.join(tree, 'app');
+  fs.mkdirSync(path.join(app, 'adapters'), { recursive: true });
+  fs.copyFileSync(path.join(appSource, 'voxarium_sidecar.py'), path.join(app, 'voxarium_sidecar.py'));
+  fs.copyFileSync(path.join(appSource, 'adapters', '__init__.py'), path.join(app, 'adapters', '__init__.py'));
+  fs.copyFileSync(path.join(appSource, 'adapters', `${build.adapter}.py`), path.join(app, 'adapters', `${build.adapter}.py`));
+  fs.cpSync(path.join(appSource, 'assets'), path.join(app, 'assets'), { recursive: true });
+  for (const shim of build.shims || []) {
+    fs.cpSync(path.join(appSource, 'shims', shim), path.join(app, 'shims', shim), { recursive: true });
+  }
+  fs.writeFileSync(path.join(tree, 'start.py'), startScript(pack), 'utf8');
+}
+
 function runtimeDir(dirs, id) {
   const standard = path.join(dirs.runtimes, id);
   if (!getPack(id)?.build) return standard;
@@ -458,6 +475,15 @@ function createRuntimeManager({
         ok: false,
         reason: `${pack.name} has no Python environment. Reinstall the runtime from the Models page.`,
       };
+    }
+    if (pack.build) {
+      // The adapter, server and start script ship with the app, not with the environment:
+      // refresh them on every start so an app update reaches environments built earlier.
+      try {
+        syncAppFiles(pack, runtimeDir(dirs, pack.id));
+      } catch (error) {
+        log(`[voxarium] could not refresh the ${pack.id} adapter: ${error?.message || error}`);
+      }
     }
     const server = pack.entry?.server ? path.join(runtimeDir(dirs, pack.id), pack.entry.server) : null;
     return {
@@ -764,17 +790,7 @@ function createRuntimeManager({
 
     // 4. Voxarium's adapter, shims and assets, then the start script.
     progress('Installing the Voxarium adapter');
-    const appSource = sidecarAppDir();
-    const app = path.join(tree, 'app');
-    await fsp.mkdir(path.join(app, 'adapters'), { recursive: true });
-    await fsp.copyFile(path.join(appSource, 'voxarium_sidecar.py'), path.join(app, 'voxarium_sidecar.py'));
-    await fsp.copyFile(path.join(appSource, 'adapters', '__init__.py'), path.join(app, 'adapters', '__init__.py'));
-    await fsp.copyFile(path.join(appSource, 'adapters', `${build.adapter}.py`), path.join(app, 'adapters', `${build.adapter}.py`));
-    await fsp.cp(path.join(appSource, 'assets'), path.join(app, 'assets'), { recursive: true });
-    for (const shim of build.shims || []) {
-      await fsp.cp(path.join(appSource, 'shims', shim), path.join(app, 'shims', shim), { recursive: true });
-    }
-    await fsp.writeFile(path.join(tree, 'start.py'), startScript(pack), 'utf8');
+    syncAppFiles(pack, tree);
     step += 1;
 
     // 5. Import check: proves the environment can load the adapter's dependencies.

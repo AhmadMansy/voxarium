@@ -679,6 +679,16 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
       assert.match(outdated.error, /recipe was updated/);
       fs.writeFileSync(path.join(root, '.voxarium-runtime.json'), JSON.stringify({ id: pack.id, version: pack.version }));
       assert.equal(manager.status(pack.id).installed, true);
+      // Starting a sidecar refreshes the adapter and start script shipped with the app.
+      const adapterFile = path.join(root, 'app', 'adapters', `${pack.build.adapter}.py`);
+      fs.mkdirSync(path.dirname(adapterFile), { recursive: true });
+      fs.writeFileSync(adapterFile, '# stale adapter from an older app version');
+      assert.equal(manager.sidecarRuntime({ runtimePack: { packId: pack.id } }).ok, true);
+      assert.equal(
+        fs.readFileSync(adapterFile, 'utf8'),
+        fs.readFileSync(path.join(projectRoot, 'electron', 'sidecars', 'adapters', `${pack.build.adapter}.py`), 'utf8'),
+      );
+      assert.equal(fs.readFileSync(path.join(root, 'start.py'), 'utf8'), runtimesLib.startScript(pack));
       fs.rmSync(home, { recursive: true, force: true });
       const broken = manager.status(pack.id);
       assert.equal(broken.installed, false, 'an environment whose interpreter is gone must be rebuilt');

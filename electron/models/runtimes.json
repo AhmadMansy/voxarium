@@ -351,6 +351,7 @@
         },
         "requirements": [
           "chatterbox-tts==0.1.7",
+          "setuptools==80.9.0",
           "soxr"
         ],
         "sources": [
@@ -1211,7 +1212,7 @@
       "id": "cosyvoice3-sidecar",
       "name": "CosyVoice 3 runtime",
       "kind": "sidecar",
-      "version": "2",
+      "version": "3",
       "description": "The CosyVoice inference code and its Matcha-TTS submodule from pinned GitHub sources. TensorRT, vLLM and DeepSpeed are left out.",
       "homepage": "https://github.com/QwenAudio/CosyVoice",
       "license": {
@@ -1242,6 +1243,10 @@
           "librosa==0.10.2",
           "lightning==2.2.4",
           "setuptools==80.9.0",
+          "rich==15.0.0",
+          "gdown==6.5.2",
+          "matplotlib==3.11.2",
+          "wget==3.2",
           "modelscope==1.20.0",
           "omegaconf==2.3.0",
           "onnxruntime>=1.20",

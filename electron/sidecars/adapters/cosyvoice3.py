@@ -11,7 +11,29 @@ fp16 stay off.
 SYSTEM = "You are a helpful assistant."
 
 
+def _stub_training_only_modules():
+    """The model config names cosyvoice.dataset.processor, which imports pyworld at the top.
+    pyworld only feeds compute_f0 in the training data pipeline, and it has no wheels outside
+    Windows, so it is not installed: a stand-in lets the config load and fails loudly if used."""
+    import sys
+    import types
+
+    if "pyworld" in sys.modules:
+        return
+    try:
+        import pyworld  # noqa: F401
+    except ImportError:
+        stub = types.ModuleType("pyworld")
+
+        def _unavailable(*_args, **_kwargs):
+            raise RuntimeError("pyworld is only needed to train CosyVoice and is not installed.")
+
+        stub.harvest = stub.dio = stub.stonemask = _unavailable
+        sys.modules["pyworld"] = stub
+
+
 def check():
+    _stub_training_only_modules()
     import cosyvoice.cli.cosyvoice  # noqa: F401
     import matcha  # noqa: F401
 
@@ -28,6 +50,7 @@ class CosyVoice3:
         if device == "cpu":
             # CosyVoice picks CUDA whenever it is available; a GPU too small for the model must be hidden from it.
             torch.cuda.is_available = lambda: False
+        _stub_training_only_modules()
         from cosyvoice.cli.cosyvoice import CosyVoice3 as Model
 
         ctx.set_stage(f"Loading CosyVoice 3 on {device.upper()}")
