@@ -13,3 +13,4 @@
 | Voices | Built-in English voices `US_Emma`, `UK_George`, `UK_Charlotte` (IP task); zero-shot cloning from a clip; FREEFORM natural-language direction; inline paralinguistic tags (`[Laughter]`, `[Sigh]`, …). |
 | Hardware | bfloat16 weights, 0.5B. Target: 3 GB VRAM, 8 GB RAM; falls back to the CPU below 3 GB VRAM. |
 | Leaderboards (context only) | Artificial Analysis, October 2026: #1 open-weights model on Controlled Voice and Pronunciation Robustness; open-weights Provider Voice Elo 1175. |
+| Smoke test | **Passed** on Windows 11 x64 (RTX A2000 Laptop, 4 GB), 12 Dec 2026: `scripts/smoke-sidecar.mjs` built the CUDA environment, verified 11 files, then first start and test synthesis: 2.2 s of audio in 4.4 s (peak 0.43, RMS 0.065). The first attempt failed while extracting the source archive (empty files in the ZIP); fixed in the extractor. |

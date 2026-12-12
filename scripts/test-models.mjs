@@ -672,6 +672,13 @@ const expression = await server.ssrLoadModule('/src/models/expression.ts');
 
       const manager = runtimesLib.createRuntimeManager({ dirs: { runtimes, data: dir }, appVersion: 'test', broadcast: () => {}, log: () => {} });
       assert.equal(manager.status(pack.id).installed, true);
+      // An environment built from an older recipe version is not current.
+      fs.writeFileSync(path.join(root, '.voxarium-runtime.json'), JSON.stringify({ id: pack.id, version: `${pack.version}-old` }));
+      const outdated = manager.status(pack.id);
+      assert.equal(outdated.installed, false, 'an environment built from an older recipe must be rebuilt');
+      assert.match(outdated.error, /recipe was updated/);
+      fs.writeFileSync(path.join(root, '.voxarium-runtime.json'), JSON.stringify({ id: pack.id, version: pack.version }));
+      assert.equal(manager.status(pack.id).installed, true);
       fs.rmSync(home, { recursive: true, force: true });
       const broken = manager.status(pack.id);
       assert.equal(broken.installed, false, 'an environment whose interpreter is gone must be rebuilt');

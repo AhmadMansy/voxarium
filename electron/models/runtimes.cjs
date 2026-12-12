@@ -353,7 +353,10 @@ function createRuntimeManager({
     const marker = readMarker(pack.id);
     const hasEntry = entryReady(root, pack);
     const brokenEnv = Boolean(marker && hasEntry && envInterpreterMissing(root, pack));
-    const installed = Boolean(marker && marker.id === pack.id && hasEntry && !brokenEnv);
+    // A built environment is only current for the recipe version it was built from: a new
+    // version (new pins or sources) must be rebuilt, or the adapter runs on the old stack.
+    const outdated = Boolean(pack.build && marker && marker.version != null && String(marker.version) !== String(pack.version));
+    const installed = Boolean(marker && marker.id === pack.id && hasEntry && !brokenEnv && !outdated);
     const record = readState().installs[pack.id] || {};
     return {
       id: pack.id,
@@ -390,7 +393,8 @@ function createRuntimeManager({
           ? undefined
           : record.error ||
             (marker && !hasEntry ? 'The installed pack is missing its entry point.' : undefined) ||
-            (brokenEnv ? 'The Python interpreter this environment was built with is gone. Install the runtime again.' : undefined),
+            (brokenEnv ? 'The Python interpreter this environment was built with is gone. Install the runtime again.' : undefined) ||
+            (outdated ? `This runtime's recipe was updated (version ${marker.version} to ${pack.version}). Install it again to update.` : undefined),
     };
   }
 
@@ -446,7 +450,7 @@ function createRuntimeManager({
     }
     const installed = status(pack.id);
     if (!installed?.installed) {
-      return { ok: false, reason: pack.reason || `${pack.name} is not installed. Download or import it first.` };
+      return { ok: false, reason: pack.reason || installed?.error || `${pack.name} is not installed. Download or import it first.` };
     }
     const python = pythonFor(pack.id);
     if (!python) {

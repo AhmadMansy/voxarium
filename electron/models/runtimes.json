@@ -1211,7 +1211,7 @@
       "id": "cosyvoice3-sidecar",
       "name": "CosyVoice 3 runtime",
       "kind": "sidecar",
-      "version": "1",
+      "version": "2",
       "description": "The CosyVoice inference code and its Matcha-TTS submodule from pinned GitHub sources. TensorRT, vLLM and DeepSpeed are left out.",
       "homepage": "https://github.com/QwenAudio/CosyVoice",
       "license": {
@@ -1241,6 +1241,7 @@
           "inflect==7.3.1",
           "librosa==0.10.2",
           "lightning==2.2.4",
+          "setuptools==80.9.0",
           "modelscope==1.20.0",
           "omegaconf==2.3.0",
           "onnxruntime>=1.20",
