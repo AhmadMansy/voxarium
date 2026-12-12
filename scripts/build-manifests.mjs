@@ -260,17 +260,17 @@ const models = [
   },
   {
     id: 'chatterbox',
-    name: 'Chatterbox Multilingual',
+    name: 'Chatterbox Multilingual V3',
     shortName: 'Chatterbox',
     family: 'Resemble AI',
     description:
-      '0.5B multilingual model with 23 languages, zero-shot cloning and exaggeration control. Outputs carry a Perth watermark.',
+      '0.5B multilingual model with 23 languages, zero-shot cloning and exaggeration control. V3 improves speaker similarity and cuts hallucinated speech. Outputs carry a Perth watermark.',
     runtime: 'sidecar',
     runtimeLabel: 'Local sidecar · Python',
     repo: 'ResembleAI/chatterbox',
     revision: null,
     rating: 8,
-    ratingNotes: 'Strong cloning and emotion for its size; watermark and a heavier runtime are the trade-offs.',
+    ratingNotes: 'Strong cloning and emotion for its size, with Arabic; V3 is steadier across languages. Watermark and a heavier runtime are the trade-offs.',
     license: { id: 'MIT', name: 'MIT License', commercial: true, restricted: false, watermark: true, url: 'https://opensource.org/licenses/MIT' },
     languages: langs(
       ['ar', 'Arabic', { locale: 'ar-SA', arabic: true }], ['da', 'Danish'], ['de', 'German'], ['el', 'Greek'],
@@ -599,6 +599,185 @@ const models = [
     runtimePack: unavailable('The Sopro sidecar pack is not installed. Sidecar models are opt-in downloads; this build ships the supervisor only.'),
     estimatedBytes: 960000000,
   },
+  {
+    id: 'ming-3-tts',
+    name: 'Ming-3.0-tts 0.5B',
+    shortName: 'Ming-3.0',
+    family: 'Ant Group (inclusionAI)',
+    description:
+      'A 0.5B model in seven languages with cloning from a clip, three built-in English voices, natural-language direction and inline sound tags. No Arabic.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · Python (Ming-3.0-tts source)',
+    repo: 'inclusionAI/Ming-3.0-tts-0.5B',
+    revision: 'ffd36ab5764c39c7e5565dfed66a3aeeced58ab9',
+    rating: 9,
+    ratingNotes:
+      'Top open-weights model on the Artificial Analysis Controlled Voice and Pronunciation boards in October 2026, under MIT. Seven languages only.',
+    license: { id: 'MIT', name: 'MIT License', commercial: true, restricted: false, url: 'https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/blob/main/LICENSE' },
+    languages: langs(
+      ['en', 'English', { locale: 'en-US' }], ['zh', 'Chinese', { locale: 'zh-CN' }], ['ja', 'Japanese', { locale: 'ja-JP' }],
+      ['ko', 'Korean', { locale: 'ko-KR' }], ['de', 'German', { locale: 'de-DE' }], ['fr', 'French', { locale: 'fr-FR' }],
+      ['es', 'Spanish', { locale: 'es-ES' }],
+    ),
+    capabilities: caps({ voiceClone: true, cloneKind: 'local', seed: true }),
+    voices: { format: 'ming-voice', note: 'Three built-in English voices plus local reference clones.' },
+    hardware: { backend: 'sidecar', minRamGb: 8, recRamGb: 16, minVramGb: 3, recVramGb: 6, diskGb: 3 },
+    defaults: { quality: 'f32', device: 'auto', temperature: 0.3, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['flagship', 'local-runtime', 'clone', 'multilingual', 'commercial'],
+    estimatedBytes: 3000000000,
+  },
+  {
+    id: 'zonos3-mini',
+    name: 'ZONOS3-Mini',
+    shortName: 'ZONOS3',
+    family: 'Zyphra',
+    description:
+      'A sparse mixture-of-experts model (800M total, about 100M active) in 43 languages, Arabic included, with 27 release voices and cloning from a clip. 44.1 kHz output.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · Python (Transformers)',
+    repo: 'Zyphra/ZONOS3-Mini-hf',
+    revision: 'e39d30df560125d9c434acd5cb0e83e4c2d64e0d',
+    rating: 8,
+    ratingNotes: 'Widest language coverage of any permissive model here, light enough for the CPU. Arabic has no release voice and no text normalization yet.',
+    license: { id: 'Apache-2.0', name: 'Apache License 2.0', commercial: true, restricted: false, url: 'https://huggingface.co/Zyphra/ZONOS3-Mini-hf' },
+    languages: langs(
+      ['en', 'English', { locale: 'en-US' }], ['en-GB', 'English (UK)', { locale: 'en-GB' }],
+      ['ar', 'Arabic', { locale: 'ar-SA', arabic: true, quality: 'medium', varieties: ARABIC_VARIETIES.filter((item) => item.code === 'arb'), defaultVariety: 'arb' }],
+      ['bg', 'Bulgarian'], ['bn', 'Bengali'], ['cs', 'Czech'], ['da', 'Danish'], ['de', 'German'], ['el', 'Greek'], ['es', 'Spanish'],
+      ['fi', 'Finnish'], ['fr', 'French'], ['gu', 'Gujarati'], ['he', 'Hebrew'], ['hi', 'Hindi'], ['hu', 'Hungarian'], ['id', 'Indonesian'],
+      ['it', 'Italian'], ['ja', 'Japanese'], ['ka', 'Georgian'], ['kn', 'Kannada'], ['ko', 'Korean'], ['ml', 'Malayalam'], ['mr', 'Marathi'],
+      ['ms', 'Malay'], ['nl', 'Dutch'], ['no', 'Norwegian'], ['or', 'Odia'], ['pa', 'Punjabi'], ['pl', 'Polish'], ['pt', 'Portuguese (Brazil)'],
+      ['ro', 'Romanian'], ['ru', 'Russian'], ['sk', 'Slovak'], ['sv', 'Swedish'], ['ta', 'Tamil'], ['te', 'Telugu'], ['th', 'Thai'],
+      ['tl', 'Tagalog'], ['tr', 'Turkish'], ['uk', 'Ukrainian'], ['ur', 'Urdu'], ['vi', 'Vietnamese'], ['zh', 'Mandarin Chinese'],
+    ),
+    capabilities: caps({ voiceClone: true, cloneKind: 'local', normalization: true, seed: true }),
+    voices: { format: 'zonos3-voice', note: '27 release voices in 11 languages plus local reference clones. Every voice can speak every language.' },
+    hardware: { backend: 'sidecar', minRamGb: 8, recRamGb: 16, minVramGb: 3, recVramGb: 6, diskGb: 2.4 },
+    defaults: { quality: 'f32', device: 'auto', temperature: 0.75, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['local-runtime', 'clone', 'multilingual', 'arabic', 'cpu-friendly', 'commercial'],
+    estimatedBytes: 2400000000,
+  },
+  {
+    id: 'kitten-tts-2-mini',
+    name: 'Kitten TTS 2 Mini',
+    shortName: 'Kitten 2 Mini',
+    family: 'KittenML',
+    description:
+      'An 82M model as an 83 MB int8 ONNX graph: 16 languages with built-in voices, faster than real time on any CPU.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · ONNX Runtime (CPU)',
+    repo: 'KittenML/kitten-tts-2-mini',
+    revision: '8e89ae2a718ee4bb893c67d67657e520e6112faf',
+    rating: 7,
+    ratingNotes: 'Kokoro-class quality at a fraction of the size, Apache-2.0. Fixed voices, no cloning.',
+    license: { id: 'Apache-2.0', name: 'Apache License 2.0', commercial: true, restricted: false, url: 'https://huggingface.co/KittenML/kitten-tts-2-mini' },
+    languages: langs(
+      ['en', 'English', { locale: 'en-US' }], ['de', 'German', { locale: 'de-DE' }], ['es', 'Spanish', { locale: 'es-ES' }],
+      ['it', 'Italian', { locale: 'it-IT' }], ['pt', 'Portuguese', { locale: 'pt-BR' }], ['ru', 'Russian', { locale: 'ru-RU' }],
+      ['fr', 'French', { locale: 'fr-FR' }], ['hi', 'Hindi', { locale: 'hi-IN' }], ['da', 'Danish'], ['fi', 'Finnish'],
+      ['ja', 'Japanese', { locale: 'ja-JP' }], ['ko', 'Korean', { locale: 'ko-KR' }], ['nl', 'Dutch'], ['sv', 'Swedish'],
+      ['sw', 'Swahili'], ['tr', 'Turkish'],
+    ),
+    capabilities: caps({ speed: true, normalization: true }),
+    voices: { format: 'kitten-voice-pack', note: 'Built-in voice packs per language; the English voices also speak German, Spanish, Italian, Portuguese and Russian.' },
+    hardware: { backend: 'sidecar', minRamGb: 2, recRamGb: 4, minVramGb: 0, recVramGb: 0, diskGb: 0.2 },
+    defaults: { quality: 'f32', device: 'cpu', temperature: 0.3, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['multilingual', 'fast', 'cpu-friendly', 'commercial'],
+    estimatedBytes: 200000000,
+  },
+  {
+    id: 'cosyvoice3',
+    name: 'Fun-CosyVoice3 0.5B',
+    shortName: 'CosyVoice 3',
+    family: 'Alibaba (FunAudioLLM)',
+    description:
+      'A 0.5B model in nine languages plus Chinese dialects: cloning from a clip, cross-lingual speech, spoken instructions for emotion, speed and dialect, and breath and laughter tags.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · Python (CosyVoice source)',
+    repo: 'FunAudioLLM/Fun-CosyVoice3-0.5B-2512',
+    revision: '29e01c4e8d000f4bcd70751be16fa94bf3d85a18',
+    rating: 8,
+    ratingNotes: 'Mature, well-tested cloning model under Apache-2.0. Strongest in Chinese and English; no Arabic, and Japanese wants katakana input.',
+    license: { id: 'Apache-2.0', name: 'Apache License 2.0', commercial: true, restricted: false, url: 'https://www.apache.org/licenses/LICENSE-2.0' },
+    languages: langs(
+      ['zh', 'Chinese', { locale: 'zh-CN' }], ['en', 'English', { locale: 'en-US' }], ['fr', 'French', { locale: 'fr-FR' }],
+      ['es', 'Spanish', { locale: 'es-ES' }], ['ja', 'Japanese', { locale: 'ja-JP', quality: 'medium' }], ['ko', 'Korean', { locale: 'ko-KR' }],
+      ['it', 'Italian', { locale: 'it-IT' }], ['ru', 'Russian', { locale: 'ru-RU' }], ['de', 'German', { locale: 'de-DE' }],
+    ),
+    capabilities: caps({ voiceClone: true, cloneKind: 'local', speed: true, seed: true, normalization: true }),
+    voices: { format: 'cosyvoice-reference', note: 'Clones from a reference clip; the synthetic narrator is the default.' },
+    hardware: { backend: 'sidecar', minRamGb: 12, recRamGb: 16, minVramGb: 4, recVramGb: 8, diskGb: 5.4 },
+    defaults: { quality: 'f32', device: 'auto', temperature: 0.7, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['local-runtime', 'clone', 'multilingual', 'commercial'],
+    estimatedBytes: 5400000000,
+  },
+  {
+    id: 'lfm3-audio',
+    name: 'LFM3-Audio-2B',
+    shortName: 'LFM3-Audio',
+    family: 'Liquid AI',
+    description:
+      'A 2B speech model in 18 languages, Arabic included, with a female and a male voice for each. Free commercial use only below USD 10 million of annual revenue.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · Python (Transformers)',
+    repo: 'LiquidAI/LFM3-Audio-2B',
+    revision: '58b8831d765fdb2e68e67595b0ff638616c7f8ce',
+    rating: 7,
+    ratingNotes: 'Broad language coverage including Arabic and Hebrew. Two voices per language and no cloning in this release; the license has a revenue cap.',
+    license: {
+      id: 'LFM-Open-1.0',
+      name: 'LFM Open License v1.0',
+      commercial: true,
+      restricted: false,
+      url: 'https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/main/LICENSE',
+      conditions: { revenueCapUsd: 10000000 },
+    },
+    languages: langs(
+      ['en', 'English (US)', { locale: 'en-US' }], ['en-GB', 'English (UK)', { locale: 'en-GB' }],
+      ['ar', 'Arabic', { locale: 'ar-SA', arabic: true, quality: 'medium', varieties: ARABIC_VARIETIES.filter((item) => item.code === 'arb'), defaultVariety: 'arb' }],
+      ['da', 'Danish'], ['de', 'German'], ['el', 'Greek'], ['es', 'Spanish'], ['fi', 'Finnish'], ['fr', 'French'], ['he', 'Hebrew'],
+      ['it', 'Italian'], ['ja', 'Japanese'], ['ko', 'Korean'], ['nl', 'Dutch'], ['pl', 'Polish'], ['pt', 'Portuguese'], ['sv', 'Swedish'],
+      ['tr', 'Turkish'], ['zh', 'Chinese'],
+    ),
+    capabilities: caps({ seed: true }),
+    voices: { format: 'lfm3-voice', note: 'A female and a male voice, in every language.' },
+    hardware: { backend: 'sidecar', minRamGb: 12, recRamGb: 16, minVramGb: 6, recVramGb: 8, diskGb: 4.2 },
+    defaults: { quality: 'f32', device: 'auto', temperature: 1, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['local-runtime', 'multilingual', 'arabic', 'commercial'],
+    estimatedBytes: 4200000000,
+  },
+  {
+    id: 'pocket-tts',
+    name: 'Pocket TTS',
+    shortName: 'Pocket TTS',
+    family: 'Kyutai',
+    description:
+      'A 100M model built for the CPU: six languages, 28 catalog voices and cloning from a clip, faster than real time without a GPU.',
+    runtime: 'sidecar',
+    runtimeLabel: 'Local sidecar · Python (CPU)',
+    repo: 'kyutai/pocket-tts',
+    revision: '64d365c78d353ddeadadf12dd2a2baaeeb7ae602',
+    rating: 7,
+    ratingNotes: 'The best CPU model that clones a voice. CC BY 4.0 weights need a credit; the voice-cloning repository is gated.',
+    license: {
+      id: 'CC-BY-4.0',
+      name: 'Creative Commons Attribution 4.0',
+      commercial: true,
+      restricted: false,
+      url: 'https://creativecommons.org/licenses/by/4.0/',
+      conditions: { attribution: 'Speech generated with Kyutai Pocket TTS (CC BY 4.0).' },
+    },
+    languages: langs(
+      ['en', 'English', { locale: 'en-US' }], ['fr', 'French', { locale: 'fr-FR' }], ['de', 'German', { locale: 'de-DE' }],
+      ['pt', 'Portuguese', { locale: 'pt-BR' }], ['it', 'Italian', { locale: 'it-IT' }], ['es', 'Spanish', { locale: 'es-ES' }],
+    ),
+    capabilities: caps({ voiceClone: true, cloneKind: 'local', streaming: true, seed: true }),
+    voices: { format: 'pocket-voice', note: '28 catalog voices (each keeps its dataset license, listed in kyutai/tts-voices) plus local reference clones.' },
+    hardware: { backend: 'sidecar', minRamGb: 2, recRamGb: 4, minVramGb: 0, recVramGb: 0, diskGb: 2.3 },
+    defaults: { quality: 'f32', device: 'cpu', temperature: 0.3, seed: '4242424242424242', language: 'en', rewrites: 'default', threads: 'auto' },
+    tags: ['clone', 'multilingual', 'cpu-friendly', 'commercial'],
+    estimatedBytes: 2300000000,
+  },
 ];
 
 // Large repositories answer in pages; follow the `Link: <...>; rel="next"` header until it ends.
@@ -634,8 +813,9 @@ const pins = {
   'silma-tts': { revision: '226dd7a65cadf51f9a6dbe3953fc89003b3844d5', include: [/^model\.pt$/, /^vocab\.txt$/, /^config\.yaml$/], weight: 'model.pt' },
   chatterbox: {
     revision: '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18',
-    files: ['ve.pt', 't3_mtl23ls_v2.safetensors', 's3gen.pt', 'grapheme_mtl_merged_expanded_v1.json', 'conds.pt', 'Cangjie5_TC.json'],
-    weight: 't3_mtl23ls_v2.safetensors',
+    // Multilingual V3 (June 2026): the v3 T3 checkpoint with the shared S3Gen decoder and voice encoder.
+    files: ['ve.pt', 't3_mtl23ls_v3.safetensors', 's3gen.pt', 'grapheme_mtl_merged_expanded_v1.json', 'conds.pt', 'Cangjie5_TC.json'],
+    weight: 't3_mtl23ls_v3.safetensors',
   },
   'openaudio-s1-mini': { revision: 'f4b445029346701e082b60bb63fcc2d1bb17a0e2', include: [ALL], weight: 'model.pth' },
   'qwen3-tts': { revision: 'fd4b254389122332181a7c3db7f27e918eec64e3', include: [ALL], weight: 'model.safetensors' },
@@ -662,6 +842,18 @@ const pins = {
     revision: 'c12d0dc7c4a33b3cb6ea3d11ceb70bc60c7c6312',
     files: ['config.json', 'model.safetensors', 'semantic_encoder.safetensors', 'speaker_encoder.safetensors', 'vocoder.safetensors', 'tokenizer.model'],
     weight: 'model.safetensors',
+  },
+  'ming-3-tts': { include: [ALL], exclude: [/\.pdf$/, /^figures\//], weight: 'model.safetensors' },
+  'zonos3-mini': { include: [ALL], exclude: [/^tests\//], weight: 'model.safetensors' },
+  // The int8 ONNX graph only: the float32 PyTorch weights and the int4 graph are alternatives the adapter does not use.
+  'kitten-tts-2-mini': { include: [/^config\.json$/, /^vocab\.json$/, /^kitten_tts_2_mini\.onnx$/, /^voices_[a-z]+\.npz$/, /^g2p\//], weight: 'kitten_tts_2_mini.onnx' },
+  // llm.pt is the checkpoint the CosyVoice loader reads; llm.rl.pt, the batch tokenizer and the TensorRT ONNX graph are not used.
+  cosyvoice3: { include: [ALL], exclude: [/^asset\//, /^llm\.rl\.pt$/, /^speech_tokenizer_v3\.batch\.onnx$/, /^flow\.decoder\.estimator\.fp32\.onnx$/], weight: 'llm.pt' },
+  'lfm3-audio': { include: [ALL], exclude: [/^assets\//, /^\.eval_results\//], weight: 'model.safetensors' },
+  // The six base languages (6 layers each) with their catalog voice embeddings; the 24-layer and experimental English checkpoints are left out.
+  'pocket-tts': {
+    include: [/^languages\/(english|french|german|portuguese|italian|spanish)\/(model\.safetensors|tokenizer\.json|tokenizer\.model|embeddings\/[a-z_]+\.safetensors)$/],
+    weight: 'languages/english/model.safetensors',
   },
   'xtts-v2': {
     revision: '6c2b0d75eae4b7047358e3b6bd9325f857d43f77',
@@ -717,6 +909,29 @@ const EXPRESSION = {
   chatterbox: {
     note: 'Exaggeration controls how expressive the delivery is.',
     intensity: { label: 'Exaggeration', min: 0.25, max: 2, step: 0.05, default: 0.5, hint: '0.5 is neutral; higher is more dramatic.' },
+  },
+  'ming-3-tts': {
+    note: 'A direction steers the delivery (with a reference clip, the clip still sets the voice). Sound tags go anywhere in the text. From the Ming-3.0-tts cookbook.',
+    instruction: {
+      label: 'Delivery direction',
+      placeholder: 'Speak in a warm, intimate storytelling voice, unhurried.',
+      examples: ['Speak in a warm, intimate storytelling voice, unhurried.', 'Sound like an encouraging sports coach, energetic and firm without shouting.'],
+      maxLength: 300,
+    },
+    tags: [
+      tag('[Breathing]', 'Breath'), tag('[Laughter]', 'Laughter'), tag('[Sigh]', 'Sigh'), tag('[Cough]', 'Cough'),
+      tag('[Uhm]', 'Uhm'), tag('[Surprise-oh]', 'Surprised "oh"'), tag('[Question-huh]', 'Questioning "huh"'),
+    ],
+  },
+  cosyvoice3: {
+    note: 'An instruction directs emotion, speed, volume or a Chinese dialect. Breath and laughter tags go in the text. From the CosyVoice examples.',
+    instruction: {
+      label: 'Instruction',
+      placeholder: 'Please speak very happily.',
+      examples: ['Please speak very happily.', 'Please say it in a very soft voice.', 'Please speak as fast as possible.', '请用广东话表达。'],
+      maxLength: 200,
+    },
+    tags: [tag('[breath]', 'Breath'), tag('[laughter]', 'Laughter')],
   },
   'moss-tts': {
     note: 'Insert explicit pauses anywhere in the text.',
@@ -833,7 +1048,7 @@ async function pinPhonon(model) {
   return model;
 }
 
-const GATED = new Set(['phonon-40m-multilingual', 'openaudio-s1-mini']);
+const GATED = new Set(['phonon-40m-multilingual', 'openaudio-s1-mini', 'pocket-tts']);
 
 const built = [];
 for (const model of models) {

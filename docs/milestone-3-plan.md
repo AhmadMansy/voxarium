@@ -8,6 +8,17 @@
 
 ---
 
+## Status (12 December 2026)
+
+- Phase 1 merged (PR #20).
+- **Added outside the original candidate list**, each with a Phase 0 file in
+  [`docs/model-evidence/`](model-evidence/README.md): Ming-3.0-tts 0.5B, ZONOS3-Mini, Kitten TTS 2 Mini and
+  Fun-CosyVoice3 0.5B (permissive), LFM3-Audio-2B (revenue cap, conditional) and Pocket TTS (attribution,
+  gated). Chatterbox moved to Multilingual V3. Every new pack starts at tier **C**.
+- **Step-Audio-EditX: drop** for now. Its weights carry no licence (only the code is Apache-2.0), so the
+  `edit` capability has no shipping model yet.
+- Pocket TTS covers Wave A's Pocket TTS row. Dia, Orpheus and Waves B–D are unchanged.
+
 ## 1. Why this milestone
 
 Voxarium ships 17 models. Its best commercial models are VoxCPM2 and MOSS-TTS, and its best overall model is

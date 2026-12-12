@@ -28,7 +28,7 @@ plans in this folder.
 
 The first-run assistant (`src/components/SetupWizard.tsx`) is a two-step model chooser:
 
-1. **Choose a model.** All 17 registry entries are listed with their score, hardware
+1. **Choose a model.** All 23 registry entries are listed with their score, hardware
    fit, license badge and truthful runtime status. Search matches names, families,
    languages and tags. Installed and active models stay visible, and selecting a
    gated model is allowed so its status can be reviewed.
@@ -59,7 +59,7 @@ environment is built on the user's machine when the model is installed.
 | Piper | Sidecar | `piper-tts` 1.8.0 (ONNX Runtime, GPL-3.0 package in its own process) | 3.12 | none | Per-voice dataset licenses | CPU only; six permissive voices; verified on Windows |
 | Sopro V2 Turbo | Sidecar | `sopro` 2.2.0 | 3.12 | 2.8.0 (cu128 / CPU) | Apache-2.0 | Experimental: not yet built or run end to end |
 | SILMA TTS | Sidecar | `silma-tts` 1.0.5 | 3.12 | 2.8.0 | Apache-2.0 | NeMo normalizer shimmed (see below) |
-| Chatterbox | Sidecar | `chatterbox-tts` 0.1.7 | 3.12 | 2.6.0 | MIT | Perth watermark |
+| Chatterbox Multilingual V3 | Sidecar | `chatterbox-tts` 0.1.7 + chatterbox source @ `ab55923` (V3 loader) | 3.12 | 2.6.0 | MIT | Perth watermark |
 | OpenAudio S1-mini | Sidecar | fish-speech source @ `3578e4e` | 3.12 | 2.8.0 | CC-BY-NC-SA-4.0 | HF-gated: needs an access token |
 | Qwen3-TTS | Sidecar | `qwen-tts` 0.1.1 | 3.12 | 2.8.0 | Apache-2.0 | Base checkpoint clones a reference |
 | OmniVoice | Sidecar | `omnivoice` 0.2.1 | 3.12 | 2.8.0 | CC-BY-NC-4.0 | Arabic varieties passed through |
@@ -69,9 +69,17 @@ environment is built on the user's machine when the model is installed.
 | Audio8 TTS | Sidecar | Transformers remote code | 3.12 | 2.8.0 | Apache-2.0 | |
 | IndexTTS2 | Sidecar | index-tts @ `d9e41aa` | **3.11** | 2.8.0 | Bilibili (review) | Fetches auxiliary models on first start |
 | XTTS v2 | Sidecar | `coqui-tts` 0.28.0 | 3.12 | 2.8.0 | Coqui CPML | 58 studio speakers |
+| Ming-3.0-tts 0.5B | Sidecar | Ming-3.0-tts source @ `c88c023` | 3.12 | 2.6.0 | MIT | pynini text normalization off |
+| ZONOS3-Mini | Sidecar | Transformers 4.57.3 remote code + `zyphra-textnorm` 0.3.2 | 3.12 | 2.8.0 | Apache-2.0 | 43 languages incl. Arabic; 44.1 kHz |
+| Kitten TTS 2 Mini | Sidecar | `kittenml` 0.9.9 (int8 ONNX) | 3.12 | 2.8.0 (CPU only) | Apache-2.0 | CPU only |
+| Fun-CosyVoice3 0.5B | Sidecar | CosyVoice source @ `06becc8` + Matcha-TTS @ `dd9105b` | 3.12 | 2.8.0 | Apache-2.0 | No TensorRT/vLLM; clone-only |
+| LFM3-Audio-2B | Sidecar | Transformers 5.20.2 remote code | 3.12 | 2.8.0 | LFM Open v1.0 | Conditional: revenue cap USD 10M |
+| Pocket TTS | Sidecar | `pocket-tts` 4.0.1 | 3.12 | 2.8.0 (CPU only) | CC-BY-4.0 | Conditional: attribution; HF-gated |
 
 The PyTorch column is the CPU/CUDA version; NVIDIA machines get the CUDA build
-(`cu126` for 2.6.0, `cu128` otherwise), everything else gets the CPU build. Every
+(`cu126` for 2.6.0, `cu128` otherwise), everything else gets the CPU build. Recipes marked
+"CPU only" set `torch.cuda` to `null` and always get the CPU build, so they never download
+the multi-gigabyte CUDA wheels. Every
 recipe resolves to binary wheels on Windows x64 except a handful of pure-Python
 source packages, so no compiler is needed.
 
@@ -187,7 +195,8 @@ the model's environment → the model's weights. The Models page shows each step
    the matching PyTorch index and `msvc-runtime`. The uv cache is shared and hard
    linked, so PyTorch is stored once even when several models use it.
 3. Pinned source archives (`sources`) are downloaded, checked against their
-   SHA-256 and extracted to `src/<name>` (put on `sys.path` by `start.py`).
+   SHA-256 and extracted to `src/<name>` (put on `sys.path` by `start.py`; a source
+   with `subdir`, such as Chatterbox's `src`, puts that folder on `sys.path` instead).
 4. `electron/sidecars/voxarium_sidecar.py`, the model's adapter, assets and any
    shims are copied to `app/`, and `start.py` is generated.
 5. `start.py --check` imports the adapter's dependencies. Only then is the tree
@@ -332,7 +341,7 @@ npm.cmd run test:e2e    # Electron lifecycle smoke test
 - Fit levels and reasons for RAM, disk and sidecar VRAM.
 - License acknowledgment freshness, badges, and install gates.
 - **OmniVoice** weights marked CC-BY-NC with acknowledgment required.
-- **Runtime catalog**: pinned uv and Python 3.12.16 archives, 13 sidecar recipes with
+- **Runtime catalog**: pinned uv and Python 3.12.16 archives, one sidecar recipe per sidecar model with
   pinned requirements, PyTorch versions and source archives, and an adapter (plus any
   shims) that ships with the app for every sidecar model.
 - **Dynamic runtime readiness** derived from installed packs; license gate accepts
@@ -382,7 +391,7 @@ and an offline restart.
 
 ## Current limitations
 
-- **Gated models need a token.** Phonon 40M and OpenAudio S1-mini are gated on
+- **Gated models need a token.** Phonon 40M, OpenAudio S1-mini and Pocket TTS are gated on
   Hugging Face. Accept the terms on the model page and add a read token in
   Settings › Model downloads. Their files are pinned by the git id of each LFS
   pointer (Hugging Face hides the SHA-256 from anonymous callers); the pointer

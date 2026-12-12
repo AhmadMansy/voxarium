@@ -13,7 +13,7 @@ No cloud service, no account and no upload.
 ![Platform](https://img.shields.io/badge/platform-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-555)
 ![Electron](https://img.shields.io/badge/Electron-40-47848F?logo=electron&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![Models](https://img.shields.io/badge/TTS%20models-15-8B5CF6)
+![Models](https://img.shields.io/badge/TTS%20models-23-8B5CF6)
 
 [Features](#features) · [Screenshots](#screenshots) · [Install](#install) ·
 [Integrations](#use-it-from-other-apps) · [Development](#development)
@@ -28,7 +28,7 @@ No cloud service, no account and no upload.
 
 - **Local by default.** Speech generation, voice files, history and exports never leave
   your computer. After the one-time model download, Voxarium works fully offline.
-- **Many engines, one app.** Choose from 17 curated TTS models. Each one shows its
+- **Many engines, one app.** Choose from 23 curated TTS models. Each one shows its
   license, capabilities and how well it fits your hardware before you download anything.
 - **Built for real work.** Use batch scripts with per-line voices, reproducible seeds,
   pronunciation rules, WAV/MP3 export, and an OpenAI-compatible API for your other tools.
@@ -38,7 +38,7 @@ No cloud service, no account and no upload.
 | | |
 | --- | --- |
 | 🎙️ **Studio** | Write a script, pick a voice, tune temperature and seed, and hear the speech as it streams in. |
-| 🧩 **Model registry** | 17 curated TTS models with license, capability, hardware-fit and quality scores. Small models run inside the app (WebAssembly or WebGPU); the others run in a local Python sidecar whose environment (uv, CPython, CUDA or CPU PyTorch) is built on your computer from a pinned recipe. |
+| 🧩 **Model registry** | 23 curated TTS models with license, capability, hardware-fit and quality scores. Small models run inside the app (WebAssembly or WebGPU); the others run in a local Python sidecar whose environment (uv, CPython, CUDA or CPU PyTorch) is built on your computer from a pinned recipe. |
 | 🧭 **First-run chooser** | The setup assistant lists every model with its fit, license and runtime status, then installs the one you pick with verified downloads. Gated models need a Hugging Face token in Settings. |
 | 🗣️ **Voice library** | Search, filter by accent and gender, star favorites, preview and cast with one click. The library shows the voices the active model supports, and you can add your own. |
 | 📚 **History** | Every take is saved with its model, license and generation stats. You can replay, rename, favorite, reuse, export or reveal any take in its folder. |

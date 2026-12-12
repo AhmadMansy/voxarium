@@ -49,9 +49,12 @@ function uvCacheDir(runtimesDir) {
 }
 
 function startScript(pack, platform = process.platform) {
-  const sources = (pack.build.sources || []).map((source) => source.name);
+  // A source whose package lives below the archive root (`subdir`, such as `src`) puts that folder on sys.path.
+  const sources = (pack.build.sources || []).map((source) =>
+    [source.name, ...String(source.subdir || '').split('/').filter(Boolean)].map((part) => JSON.stringify(part)).join(', '),
+  );
   const shims = (pack.build.shims || []).length ? ['shims'] : [];
-  const extra = [...sources.map((name) => `os.path.join(HERE, "src", ${JSON.stringify(name)})`), ...shims.map((name) => `os.path.join(HERE, "app", ${JSON.stringify(name)})`)];
+  const extra = [...sources.map((parts) => `os.path.join(HERE, "src", ${parts})`), ...shims.map((name) => `os.path.join(HERE, "app", ${JSON.stringify(name)})`)];
   // Windows only: the Visual C++ runtime ships inside the environment (msvc-runtime),
   // so machines without the system redistributable can still load ONNX Runtime and PyTorch.
   const dllSetup =
@@ -182,6 +185,23 @@ function venvHome(root) {
 function isInside(parent, child) {
   const relative = path.relative(path.resolve(parent), path.resolve(child));
   return !relative.startsWith('..') && !path.isAbsolute(relative);
+}
+
+/** Copies Voxarium's sidecar server, the pack's adapter, shims and assets into an environment
+ * and writes its start script. Used by the build and before every start. */
+function syncAppFiles(pack, tree) {
+  const build = pack.build;
+  const appSource = sidecarAppDir();
+  const app = path.join(tree, 'app');
+  fs.mkdirSync(path.join(app, 'adapters'), { recursive: true });
+  fs.copyFileSync(path.join(appSource, 'voxarium_sidecar.py'), path.join(app, 'voxarium_sidecar.py'));
+  fs.copyFileSync(path.join(appSource, 'adapters', '__init__.py'), path.join(app, 'adapters', '__init__.py'));
+  fs.copyFileSync(path.join(appSource, 'adapters', `${build.adapter}.py`), path.join(app, 'adapters', `${build.adapter}.py`));
+  fs.cpSync(path.join(appSource, 'assets'), path.join(app, 'assets'), { recursive: true });
+  for (const shim of build.shims || []) {
+    fs.cpSync(path.join(appSource, 'shims', shim), path.join(app, 'shims', shim), { recursive: true });
+  }
+  fs.writeFileSync(path.join(tree, 'start.py'), startScript(pack), 'utf8');
 }
 
 function runtimeDir(dirs, id) {
@@ -350,7 +370,10 @@ function createRuntimeManager({
     const marker = readMarker(pack.id);
     const hasEntry = entryReady(root, pack);
     const brokenEnv = Boolean(marker && hasEntry && envInterpreterMissing(root, pack));
-    const installed = Boolean(marker && marker.id === pack.id && hasEntry && !brokenEnv);
+    // A built environment is only current for the recipe version it was built from: a new
+    // version (new pins or sources) must be rebuilt, or the adapter runs on the old stack.
+    const outdated = Boolean(pack.build && marker && marker.version != null && String(marker.version) !== String(pack.version));
+    const installed = Boolean(marker && marker.id === pack.id && hasEntry && !brokenEnv && !outdated);
     const record = readState().installs[pack.id] || {};
     return {
       id: pack.id,
@@ -387,7 +410,8 @@ function createRuntimeManager({
           ? undefined
           : record.error ||
             (marker && !hasEntry ? 'The installed pack is missing its entry point.' : undefined) ||
-            (brokenEnv ? 'The Python interpreter this environment was built with is gone. Install the runtime again.' : undefined),
+            (brokenEnv ? 'The Python interpreter this environment was built with is gone. Install the runtime again.' : undefined) ||
+            (outdated ? `This runtime's recipe was updated (version ${marker.version} to ${pack.version}). Install it again to update.` : undefined),
     };
   }
 
@@ -443,7 +467,7 @@ function createRuntimeManager({
     }
     const installed = status(pack.id);
     if (!installed?.installed) {
-      return { ok: false, reason: pack.reason || `${pack.name} is not installed. Download or import it first.` };
+      return { ok: false, reason: pack.reason || installed?.error || `${pack.name} is not installed. Download or import it first.` };
     }
     const python = pythonFor(pack.id);
     if (!python) {
@@ -451,6 +475,15 @@ function createRuntimeManager({
         ok: false,
         reason: `${pack.name} has no Python environment. Reinstall the runtime from the Models page.`,
       };
+    }
+    if (pack.build) {
+      // The adapter, server and start script ship with the app, not with the environment:
+      // refresh them on every start so an app update reaches environments built earlier.
+      try {
+        syncAppFiles(pack, runtimeDir(dirs, pack.id));
+      } catch (error) {
+        log(`[voxarium] could not refresh the ${pack.id} adapter: ${error?.message || error}`);
+      }
     }
     const server = pack.entry?.server ? path.join(runtimeDir(dirs, pack.id), pack.entry.server) : null;
     return {
@@ -618,7 +651,8 @@ function createRuntimeManager({
     if (!torch) return 'none';
     // macOS wheels come from PyPI as-is (Metal/MPS or CPU); there are no +cpu/+cuXXX builds.
     if (process.platform === 'darwin') return 'default';
-    if (process.env.VOXARIUM_TORCH_VARIANT === 'cpu') return 'cpu';
+    // CPU-only recipes (`cuda: null`) never download the multi-gigabyte CUDA build.
+    if (!torch.cuda || process.env.VOXARIUM_TORCH_VARIANT === 'cpu') return 'cpu';
     if (nvidiaCache == null) nvidiaCache = await probeNvidia().catch(() => []);
     const driver = Math.max(0, ...nvidiaCache.map((gpu) => Number.parseInt(gpu.driver, 10) || 0));
     if (!nvidiaCache.length) return 'cpu';
@@ -756,17 +790,7 @@ function createRuntimeManager({
 
     // 4. Voxarium's adapter, shims and assets, then the start script.
     progress('Installing the Voxarium adapter');
-    const appSource = sidecarAppDir();
-    const app = path.join(tree, 'app');
-    await fsp.mkdir(path.join(app, 'adapters'), { recursive: true });
-    await fsp.copyFile(path.join(appSource, 'voxarium_sidecar.py'), path.join(app, 'voxarium_sidecar.py'));
-    await fsp.copyFile(path.join(appSource, 'adapters', '__init__.py'), path.join(app, 'adapters', '__init__.py'));
-    await fsp.copyFile(path.join(appSource, 'adapters', `${build.adapter}.py`), path.join(app, 'adapters', `${build.adapter}.py`));
-    await fsp.cp(path.join(appSource, 'assets'), path.join(app, 'assets'), { recursive: true });
-    for (const shim of build.shims || []) {
-      await fsp.cp(path.join(appSource, 'shims', shim), path.join(app, 'shims', shim), { recursive: true });
-    }
-    await fsp.writeFile(path.join(tree, 'start.py'), startScript(pack), 'utf8');
+    syncAppFiles(pack, tree);
     step += 1;
 
     // 5. Import check: proves the environment can load the adapter's dependencies.
